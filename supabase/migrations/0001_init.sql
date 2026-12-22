@@ -117,3 +117,8 @@ create policy "read own attempts or staff" on public.attempts for select using (
 create policy "read own retakes or staff" on public.retakes for select using (user_id = auth.uid() or public.is_staff());
 create policy "own drafts" on public.drafts for all using (user_id = auth.uid()) with check (user_id = auth.uid());
 -- attempts, retakes, cohorts and enrollments are written by the server with the service role key.
+
+-- The trigger function is never called directly; is_staff only by signed-in users (inside policies).
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.is_staff() from public, anon;
+grant execute on function public.is_staff() to authenticated;

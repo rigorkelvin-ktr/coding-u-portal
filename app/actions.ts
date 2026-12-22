@@ -24,7 +24,7 @@ export async function markLessonDone(lessonId: string) {
   const me = await requireUser();
   await guard(me.id, lessonId, false);
   const db = await supabaseServer();
-  await db.from("lesson_progress").upsert({ user_id: me.id, program_id: P, lesson_id: lessonId });
+  await db.from("lesson_progress").upsert({ user_id: me.id, program_id: P, lesson_id: lessonId }, { ignoreDuplicates: true });
   revalidatePath("/", "layout");
 }
 
