@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase-browser";
+import { requestSignIn } from "@/app/actions";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -15,14 +16,9 @@ export default function LoginForm() {
     e.preventDefault();
     setBusy(true);
     setMsg("");
-    const site = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
-    const { error } = await supabaseBrowser().auth.signInWithOtp({
-      email: email.trim(),
-      options: { shouldCreateUser: false, emailRedirectTo: `${site}/auth/confirm` },
-    });
+    const { error } = await requestSignIn(email);
     setBusy(false);
-    // Same message whether or not the email is invited, so the form doesn't reveal who has access.
-    if (error && !/signups not allowed|not found/i.test(error.message)) setMsg(error.message);
+    if (error) setMsg(error);
     else setStage("sent");
   }
 
@@ -38,7 +34,7 @@ export default function LoginForm() {
   if (stage === "sent")
     return (
       <form onSubmit={verify} className="form">
-        <p>If <strong>{email}</strong> has been invited, a sign-in link is on its way. Open it in this browser. If your email also shows a 6-digit code, you can enter it here.</p>
+        <p>If <strong>{email}</strong> has been invited, a sign-in link is on its way. Open it on any device. If your email also shows a 6-digit code, you can enter it here.</p>
         <label htmlFor="code">6-digit code</label>
         <input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} />
         {msg && <p className="no">{msg}</p>}

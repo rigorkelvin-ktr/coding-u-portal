@@ -70,6 +70,27 @@ export async function grantRetake(userId: string, itemId: string) {
   revalidatePath("/instructor");
 }
 
+/**
+ * Sends a sign-in email. Uses the implicit flow (session in the link's #fragment) so the link
+ * works in any browser or device, not only the one that asked for it.
+ */
+export async function requestSignIn(email: string): Promise<{ error?: string }> {
+  const clean = email.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) return { error: "Enter a valid email." };
+  const { error } = await anonClient().auth.signInWithOtp({
+    email: clean,
+    options: { shouldCreateUser: false, emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/confirm` },
+  });
+  // Same answer whether or not the email is invited, so the form doesn't reveal who has access.
+  if (error && /rate limit|security purposes/i.test(error.message)) return { error: "Please wait a minute before asking for another link." };
+  return {};
+}
+
+const anonClient = () =>
+  createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    auth: { persistSession: false, autoRefreshToken: false, flowType: "implicit" },
+  });
+
 export type InviteState = { ok?: string; error?: string };
 
 export async function inviteUser(_: InviteState, form: FormData): Promise<InviteState> {
@@ -86,11 +107,9 @@ export async function inviteUser(_: InviteState, form: FormData): Promise<Invite
   const { error } = await admin.auth.admin.createUser({ email, email_confirm: true, user_metadata: meta });
   if (error && !/already/i.test(error.message)) return { error: error.message };
   // Send the first sign-in email. The email template links to /auth/confirm with a token hash (see SETUP.md).
-  const anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
-  const sent = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${site}/auth/confirm` } });
+  const sent = await requestSignIn(email);
   revalidatePath("/admin");
-  if (sent.error) return { ok: `${email} was added, but the email didn’t send (${sent.error.message}). They can sign in from the login page.` };
+  if (sent.error) return { ok: `${email} was added, but the email didn’t send (${sent.error}). They can sign in from the login page.` };
   return { ok: `Invited ${email}. They’ve been sent a sign-in link.` };
 }
 
