@@ -1,0 +1,50 @@
+[
+  {
+    "id": "check-1",
+    "title": "Module 1 knowledge check",
+    "questions": [
+      {
+        "q": "Which bill type is used for a hospital outpatient SDS claim?",
+        "options": [
+          "011x",
+          "013x",
+          "083x",
+          "085x"
+        ],
+        "answer": 1,
+        "rationale": "013x is hospital outpatient; 011x is inpatient, 083x ASC, 085x critical access hospital."
+      },
+      {
+        "q": "A facility coder sees two status T procedures on one claim. What should they add?",
+        "options": [
+          "51 on the second",
+          "59 on both",
+          "Nothing; the I/OCE applies the discount",
+          "22 on the first"
+        ],
+        "answer": 2,
+        "rationale": "The I/OCE discounts status T lines; 51 is a physician modifier."
+      },
+      {
+        "q": "Which line does NOT appear on the facility claim?",
+        "options": [
+          "Revenue code 0370 anesthesia charge",
+          "Anesthesia CPT 00790",
+          "Revenue code 0710 recovery",
+          "Revenue code 0278 implant"
+        ],
+        "answer": 1,
+        "rationale": "Hospitals do not report anesthesia CPT codes; the anesthesia provider does."
+      },
+      {
+        "q": "True or false: packaged items (SI N) should be left off the claim because they are not paid.",
+        "options": [
+          "True",
+          "False"
+        ],
+        "answer": 1,
+        "rationale": "Packaged items are coded and charged; their costs set future APC rates."
+      }
+    ]
+  }
+]

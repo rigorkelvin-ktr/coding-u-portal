@@ -1,0 +1,57 @@
+[
+  {
+    "id": "case-1",
+    "title": "Case 1: Laparoscopic cholecystectomy",
+    "level": 1,
+    "record": [
+      "Setting: hospital outpatient, main OR. Surgeon: Lydia Harper, MD. Anesthesia: general endotracheal.",
+      "Preoperative diagnosis: symptomatic cholelithiasis; chronic cholecystitis",
+      "Postoperative diagnosis: symptomatic cholelithiasis; chronic cholecystitis",
+      "Procedure performed: laparoscopic cholecystectomy",
+      "Indications: 45-year-old with RUQ pain, ultrasound showing multiple gallstones, thickened gallbladder wall, failed conservative management.",
+      "Findings: inflamed, thick-walled gallbladder with multiple stones; no bile duct injury; normal anatomy.",
+      "Estimated blood loss: under 20 mL. Complications: none. Specimens: gallbladder with contents to pathology.",
+      "Operative description: After induction of general anesthesia, the abdomen was prepped and draped in sterile fashion. A Veress needle was used to establish pneumoperitoneum to 15 mmHg. Four trocars were placed in the standard laparoscopic cholecystectomy configuration. The fundus was retracted cephalad. The infundibulum was retracted laterally. Calot’s triangle was carefully dissected to obtain the critical view of safety, clearly identifying the cystic duct and cystic artery entering the gallbladder. Both structures were doubly clipped proximally and distally and divided. The gallbladder was separated from the liver bed using electrocautery and removed via the umbilical port in a retrieval bag. Hemostasis was achieved; the liver bed was irrigated and suctioned. No bile spillage occurred. The ports were removed under direct visualization and skin closed with subcuticular sutures and skin adhesive. The patient tolerated the procedure well and was extubated in the OR.",
+      "Pathology report (fictional, final): Specimen: gallbladder with contents. Gross: gallbladder 8.5 x 3.2 cm, wall up to 0.5 cm thick; 14 yellow-green faceted stones, 0.3 to 1.1 cm. Microscopic: mucosal atrophy, Rokitansky-Aschoff sinuses, chronic lymphoplasmacytic inflammation and mural fibrosis. No acute inflammation, dysplasia or malignancy. Final diagnosis: chronic cholecystitis with cholelithiasis."
+    ],
+    "key": [
+      {
+        "code": "47562",
+        "display": "47562",
+        "rationale": "“separated from the liver bed ... removed via the umbilical port”; laparoscopic, four trocars, no conversion. No cholangiogram (47563) or duct exploration (47564). Status J1."
+      },
+      {
+        "code": "K8010",
+        "display": "K80.10",
+        "rationale": "Calculus of gallbladder with chronic cholecystitis without obstruction. Combination code from the Index: Cholecystitis, with calculus. “Inflamed” alone does not support acute cholecystitis; query if suspected. Pathology confirms “chronic cholecystitis with cholelithiasis” with “no acute inflammation,” so K80.10 stands."
+      }
+    ]
+  },
+  {
+    "id": "case-3",
+    "title": "Case 3: Carpal tunnel release",
+    "level": 1,
+    "record": [
+      "Setting: hospital outpatient department, same-day surgery. Anesthesia: monitored anesthesia care with local.",
+      "Preoperative diagnosis: carpal tunnel syndrome, right wrist",
+      "Postoperative diagnosis: same",
+      "Procedure performed: right carpal tunnel release",
+      "Indications: 52-year-old with 8 months of numbness in the right thumb, index and middle fingers. Nerve conduction study confirms moderate median neuropathy at the wrist. Failed splinting and a steroid injection.",
+      "Findings: thickened transverse carpal ligament; median nerve flattened with hyperemia under the ligament.",
+      "Specimens: none. Complications: none.",
+      "Operative description: The right upper extremity was prepped and draped and a forearm tourniquet inflated to 250 mmHg. A 3 cm longitudinal incision was made in the palm in line with the radial border of the ring finger. Dissection was carried through the palmar fascia. The transverse carpal ligament was identified and divided under direct vision along its full length. The median nerve was inspected and found intact. The wound was irrigated and the skin closed with 4-0 nylon horizontal mattress sutures. Tourniquet time was 14 minutes. A soft dressing was applied."
+    ],
+    "key": [
+      {
+        "code": "64721RT",
+        "display": "64721-RT",
+        "rationale": "“incision ... in the palm ... divided under direct vision” proves an open release. The endoscopic code (29848) needs a scope documented. RT and LT are used on facility claims; 51 and 80 are not."
+      },
+      {
+        "code": "G5601",
+        "display": "G56.01",
+        "rationale": "Carpal tunnel syndrome, right upper limb; confirmed by the post-op diagnosis and nerve conduction study."
+      }
+    ]
+  }
+]

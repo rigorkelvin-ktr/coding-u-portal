@@ -1,0 +1,104 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { createClient } from "@supabase/supabase-js";
+import { DEFAULT_PROGRAM, findItem, getProgram } from "@/lib/content";
+import { gradeCase, gradeCheck, type CaseLine } from "@/lib/grading";
+import { loadProgress, moduleStates, triesLeft } from "@/lib/progress";
+import { requireUser } from "@/lib/session";
+import { supabaseAdmin, supabaseServer } from "@/lib/supabase-server";
+
+const P = DEFAULT_PROGRAM;
+
+/** Checks the item exists, its module is open, and tries remain. */
+async function guard(userId: string, itemId: string, needTries: boolean) {
+  const found = findItem(P, itemId);
+  if (!found) throw new Error("Unknown item");
+  const { program } = getProgram(P);
+  const progress = await loadProgress(supabaseAdmin(), userId, P);
+  if (moduleStates(program, progress).get(found.module.id) === "locked") throw new Error("This module is locked");
+  if (needTries && triesLeft(program, progress, itemId) <= 0) throw new Error("No tries left. Ask your instructor for a retake.");
+  return found;
+}
+
+export async function markLessonDone(lessonId: string) {
+  const me = await requireUser();
+  await guard(me.id, lessonId, false);
+  const db = await supabaseServer();
+  await db.from("lesson_progress").upsert({ user_id: me.id, program_id: P, lesson_id: lessonId });
+  revalidatePath("/", "layout");
+}
+
+export async function saveDraft(itemId: string, data: unknown) {
+  const me = await requireUser();
+  const db = await supabaseServer();
+  await db.from("drafts").upsert({ user_id: me.id, program_id: P, item_id: itemId, data, updated_at: new Date().toISOString() });
+}
+
+export async function submitCase(itemId: string, lines: CaseLine[], worksheet: Record<string, string>) {
+  const me = await requireUser();
+  const found = await guard(me.id, itemId, true);
+  const item = getProgram(P).cases.find((c) => c.id === itemId);
+  if (!item) throw new Error("Unknown case");
+  const result = gradeCase(item, lines.slice(0, 30));
+  const passed = result.pct >= found.module.passMark;
+  await supabaseAdmin().from("attempts").insert({
+    user_id: me.id, program_id: P, item_id: itemId, score_pct: result.pct, passed,
+    answers: { lines, worksheet }, result,
+  });
+  revalidatePath("/", "layout");
+  return { ...result, passed };
+}
+
+export async function submitCheck(itemId: string, answers: number[]) {
+  const me = await requireUser();
+  const found = await guard(me.id, itemId, true);
+  const item = getProgram(P).checks.find((c) => c.id === itemId);
+  if (!item) throw new Error("Unknown check");
+  const result = gradeCheck(item, answers);
+  const passed = result.pct >= found.module.passMark;
+  await supabaseAdmin().from("attempts").insert({
+    user_id: me.id, program_id: P, item_id: itemId, score_pct: result.pct, passed, answers: { answers }, result,
+  });
+  revalidatePath("/", "layout");
+  return { ...result, passed };
+}
+
+export async function grantRetake(userId: string, itemId: string) {
+  const me = await requireUser(["instructor", "admin"]);
+  if (!findItem(P, itemId)) throw new Error("Unknown item");
+  await supabaseAdmin().from("retakes").insert({ user_id: userId, program_id: P, item_id: itemId, granted_by: me.id });
+  revalidatePath("/instructor");
+}
+
+export type InviteState = { ok?: string; error?: string };
+
+export async function inviteUser(_: InviteState, form: FormData): Promise<InviteState> {
+  await requireUser(["admin"]);
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const fullName = String(form.get("full_name") ?? "").trim();
+  const role = String(form.get("role") ?? "learner");
+  const cohortId = String(form.get("cohort_id") ?? "");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Enter a valid email." };
+  if (!["learner", "instructor", "admin"].includes(role)) return { error: "Pick a role." };
+  const admin = supabaseAdmin();
+  const meta: Record<string, string> = { role, full_name: fullName };
+  if (cohortId) meta.cohort_id = cohortId;
+  const { error } = await admin.auth.admin.createUser({ email, email_confirm: true, user_metadata: meta });
+  if (error && !/already/i.test(error.message)) return { error: error.message };
+  // Send the first sign-in email. The email template links to /auth/confirm with a token hash (see SETUP.md).
+  const anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
+  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const sent = await anon.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${site}/auth/confirm` } });
+  revalidatePath("/admin");
+  if (sent.error) return { ok: `${email} was added, but the email didn’t send (${sent.error.message}). They can sign in from the login page.` };
+  return { ok: `Invited ${email}. They’ve been sent a sign-in link.` };
+}
+
+export async function createCohort(form: FormData) {
+  await requireUser(["admin"]);
+  const name = String(form.get("name") ?? "").trim();
+  const startsOn = String(form.get("starts_on") ?? "") || null;
+  if (!name) return;
+  await supabaseAdmin().from("cohorts").insert({ name, program_id: P, starts_on: startsOn });
+  revalidatePath("/admin");
+}
