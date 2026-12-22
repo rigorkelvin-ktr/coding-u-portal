@@ -23,6 +23,12 @@ export default function InviteForm({ cohorts }: { cohorts: { id: string; name: s
       </select>
       <div><button type="submit" disabled={pending}>{pending ? "Sending…" : "Send invite"}</button></div>
       {state.ok && <p className="ok">{state.ok}</p>}
+      {state.link && (
+        <div>
+          <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} aria-label="One-time sign-in link" />
+          <button type="button" className="ghost" onClick={() => navigator.clipboard.writeText(state.link!)}>Copy link</button>
+        </div>
+      )}
       {state.error && <p className="no">{state.error}</p>}
     </form>
   );

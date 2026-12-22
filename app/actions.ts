@@ -82,7 +82,8 @@ export async function requestSignIn(email: string): Promise<{ error?: string }> 
     options: { shouldCreateUser: false, emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/confirm` },
   });
   // Same answer whether or not the email is invited, so the form doesn't reveal who has access.
-  if (error && /rate limit|security purposes/i.test(error.message)) return { error: "Please wait a minute before asking for another link." };
+  if (error && /security purposes/i.test(error.message)) return { error: "Please wait a minute before asking for another link." };
+  if (error && /rate limit/i.test(error.message)) return { error: "The portal has hit its hourly email limit. Try again later, or ask your instructor for a sign-in link." };
   return {};
 }
 
@@ -91,7 +92,7 @@ const anonClient = () =>
     auth: { persistSession: false, autoRefreshToken: false, flowType: "implicit" },
   });
 
-export type InviteState = { ok?: string; error?: string };
+export type InviteState = { ok?: string; error?: string; link?: string };
 
 export async function inviteUser(_: InviteState, form: FormData): Promise<InviteState> {
   await requireUser(["admin"]);
@@ -109,7 +110,17 @@ export async function inviteUser(_: InviteState, form: FormData): Promise<Invite
   // Send the first sign-in email. The email template links to /auth/confirm with a token hash (see SETUP.md).
   const sent = await requestSignIn(email);
   revalidatePath("/admin");
-  if (sent.error) return { ok: `${email} was added, but the email didn’t send (${sent.error}). They can sign in from the login page.` };
+  if (sent.error) {
+    // Email couldn't go out (usually the hourly email limit). Make a one-time link the admin can send themselves.
+    const { data } = await admin.auth.admin.generateLink({
+      type: "magiclink",
+      email,
+      options: { redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/confirm` },
+    });
+    const link = data?.properties?.action_link;
+    if (link) return { ok: `${email} was added, but the email didn’t send because of the email limit. Copy this one-time sign-in link and send it to them yourself. It works once and expires in 1 hour.`, link };
+    return { ok: `${email} was added, but the email didn’t send. They can sign in from the login page later.` };
+  }
   return { ok: `Invited ${email}. They’ve been sent a sign-in link.` };
 }
 
