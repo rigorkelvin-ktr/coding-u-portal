@@ -9,7 +9,7 @@ About 30 minutes, once. You need three free accounts: GitHub (done), Supabase an
 3. Open **Authentication > Sign In / Providers**:
    - Keep **Email** on.
    - Turn **off** "Allow new users to sign up". The portal is invite-only; admins add people from the Admin page.
-4. Open **Authentication > Emails > Magic Link** and replace the template body with:
+4. Optional, and only after you set up your own email sender (step 4 below; Supabase locks templates until then): open **Authentication > Emails > Magic Link** and replace the template body with the one below. It lets sign-in links work on any device and adds a 6-digit code. The default template works too, as long as learners open the link in the same browser.
 
    ```html
    <h2>Sign in to Coding U</h2>

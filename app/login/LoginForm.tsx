@@ -38,7 +38,7 @@ export default function LoginForm() {
   if (stage === "sent")
     return (
       <form onSubmit={verify} className="form">
-        <p>If <strong>{email}</strong> has been invited, a sign-in link and a 6-digit code are on their way. Open the link, or enter the code here.</p>
+        <p>If <strong>{email}</strong> has been invited, a sign-in link is on its way. Open it in this browser. If your email also shows a 6-digit code, you can enter it here.</p>
         <label htmlFor="code">6-digit code</label>
         <input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} />
         {msg && <p className="no">{msg}</p>}
