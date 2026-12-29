@@ -63,21 +63,6 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           <div className="zone"><p style={{ margin: 0 }}><strong>Remember:</strong> {s.reminder}</p></div>
         </div>
       )}
-
-      {!locked && !!m.scenarios?.length && (
-        <div className="lesson">
-          <h2>Practice scenarios</h2>
-          <p className="mute">Short case prompts for your own worksheet. These are not graded in the portal.</p>
-          {m.scenarios.map((x) => (
-            <details key={x.id} className="scenario">
-              <summary>{x.id}: {x.title}</summary>
-              <p>{x.brief}</p>
-              <p><strong>Your task:</strong> {x.tasks}</p>
-              <p><strong>What to show:</strong> {x.evidence}</p>
-            </details>
-          ))}
-        </div>
-      )}
     </Protected>
   );
 }

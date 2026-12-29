@@ -14,9 +14,6 @@ export type Syllabus = {
   reminder: string;
 };
 
-/** A practice prompt from the curriculum. Not graded: it has no full record or answer key. */
-export type Scenario = { id: string; title: string; brief: string; tasks: string; evidence: string };
-
 export type Module = {
   id: string; // appears in the address: /module/<id>
   title: string;
@@ -27,7 +24,6 @@ export type Module = {
   passMark: number; // percent needed on checks and cases in this module
   items: Item[]; // empty = not loaded yet
   syllabus?: Syllabus;
-  scenarios?: Scenario[];
 };
 
 /** Copy for the public course page at /courses/<slug>. */
