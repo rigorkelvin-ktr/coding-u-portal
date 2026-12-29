@@ -55,7 +55,7 @@ About 30 minutes, once. You need three free accounts: GitHub (done), Supabase an
 
 Program content lives in `content/<program>/`:
 
-- `syllabus.json`: the 10-week curriculum (objectives, daily plan, weekly assessment, practice scenarios, grading weights).
+- `syllabus.json`: the 10-week curriculum (objectives, daily plan, weekly assessment, grading weights).
 - `program.ts`: which lessons, cases and checks belong to each week, and pass marks. Keep item ids when moving items, because saved scores use them. A week with no items shows its syllabus and a "coming soon" note.
 - `lessons.ts`: lesson bodies (HTML).
 - `cases.json`: case records and answer keys (keys never reach the browser).

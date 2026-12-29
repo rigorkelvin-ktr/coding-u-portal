@@ -50,6 +50,5 @@ export const program: Program = {
     passMark: PASS_MARKS[w.id],
     items: ITEMS[w.id] ?? [],
     syllabus: { objectives: w.objectives, days: w.days, assessment: w.assessment, reminder: w.reminder },
-    scenarios: syllabus.scenarios.filter((s) => s.week === w.id),
   })),
 };
