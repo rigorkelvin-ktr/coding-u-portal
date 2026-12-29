@@ -75,6 +75,10 @@ export async function grantRetake(userId: string, itemId: string) {
  * works in any browser or device, not only the one that asked for it.
  */
 export async function requestSignIn(email: string): Promise<{ error?: string }> {
+  return sendSignIn(email, false);
+}
+
+async function sendSignIn(email: string, reportAll: boolean): Promise<{ error?: string }> {
   const clean = email.trim().toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) return { error: "Enter a valid email." };
   const { error } = await anonClient().auth.signInWithOtp({
@@ -82,8 +86,11 @@ export async function requestSignIn(email: string): Promise<{ error?: string }> 
     options: { shouldCreateUser: false, emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/confirm` },
   });
   // Same answer whether or not the email is invited, so the form doesn't reveal who has access.
+  if (error && !reportAll && /signups? not allowed|not found/i.test(error.message)) return {};
   if (error && /security purposes/i.test(error.message)) return { error: "Please wait a minute before asking for another link." };
   if (error && /rate limit/i.test(error.message)) return { error: "The portal has hit its hourly email limit. Try again later, or ask your instructor for a sign-in link." };
+  if (error && reportAll) return { error: error.message };
+  if (error) return { error: "We couldn’t send the email just now. Try again later, or ask your instructor for a sign-in link." };
   return {};
 }
 
@@ -108,7 +115,7 @@ export async function inviteUser(_: InviteState, form: FormData): Promise<Invite
   const { error } = await admin.auth.admin.createUser({ email, email_confirm: true, user_metadata: meta });
   if (error && !/already/i.test(error.message)) return { error: error.message };
   // Send the first sign-in email. The email template links to /auth/confirm with a token hash (see SETUP.md).
-  const sent = await requestSignIn(email);
+  const sent = await sendSignIn(email, true);
   revalidatePath("/admin");
   if (sent.error) {
     // Email couldn't go out (usually the hourly email limit). Make a one-time link the admin can send themselves.
@@ -118,7 +125,7 @@ export async function inviteUser(_: InviteState, form: FormData): Promise<Invite
       options: { redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/confirm` },
     });
     const link = data?.properties?.action_link;
-    if (link) return { ok: `${email} was added, but the email didn’t send because of the email limit. Copy this one-time sign-in link and send it to them yourself. It works once and expires in 1 hour.`, link };
+    if (link) return { ok: `${email} was added, but the email didn’t send. Copy this one-time sign-in link and send it to them yourself. It works once and expires in 1 hour.`, link };
     return { ok: `${email} was added, but the email didn’t send. They can sign in from the login page later.` };
   }
   return { ok: `Invited ${email}. They’ve been sent a sign-in link.` };
