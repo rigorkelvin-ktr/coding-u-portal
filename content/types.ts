@@ -4,6 +4,7 @@ export type Item = {
   id: string; // unique within the program, e.g. "lesson-0", "case-1", "check-1"
   type: ItemType;
   title: string;
+  video?: string; // https link: YouTube, or a video file
   passMark?: number; // overrides the module's pass mark
 };
 

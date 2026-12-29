@@ -24,7 +24,8 @@ export async function markLessonDone(lessonId: string) {
   const me = await requireUser();
   await guard(me.id, lessonId, false);
   const db = await supabaseServer();
-  await db.from("lesson_progress").upsert({ user_id: me.id, program_id: P, lesson_id: lessonId }, { ignoreDuplicates: true });
+  const { error } = await db.from("lesson_progress").upsert({ user_id: me.id, program_id: P, lesson_id: lessonId }, { ignoreDuplicates: true });
+  if (error) throw new Error("Lesson not saved");
   revalidatePath("/", "layout");
 }
 
@@ -32,6 +33,16 @@ export async function saveDraft(itemId: string, data: unknown) {
   const me = await requireUser();
   const db = await supabaseServer();
   await db.from("drafts").upsert({ user_id: me.id, program_id: P, item_id: itemId, data, updated_at: new Date().toISOString() });
+}
+
+/** Private notes on a course page. Kept in the drafts table, which only its owner can read. */
+export async function saveNote(page: string, text: string) {
+  const me = await requireUser();
+  const { program } = getProgram(P);
+  if (!program.modules.some((m) => page === `week-${m.id}` || m.items.some((i) => i.id === page))) throw new Error("Unknown page");
+  const db = await supabaseServer();
+  const { error } = await db.from("drafts").upsert({ user_id: me.id, program_id: P, item_id: `note:${page}`, data: { text: String(text).slice(0, 20000) }, updated_at: new Date().toISOString() });
+  if (error) throw new Error("Note not saved");
 }
 
 export async function submitCase(itemId: string, lines: CaseLine[], worksheet: Record<string, string>) {

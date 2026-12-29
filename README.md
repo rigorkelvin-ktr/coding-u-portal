@@ -5,6 +5,7 @@ Invite-only learning portal for medical coding programs. First program: **Observ
 - Public home page (`/`, signed out) and course pages (`/courses/<slug>`), written in each program's `publicPage`
 - Passwordless sign-in (email link or 6-digit code), invite-only
 - Study path: each week opens as soon as the one before it is passed; the syllabus of every week can be read at any time
+- Course player: weeks and lessons on the left, the lesson in the middle, and private notes for each page
 - Lessons, auto-graded knowledge checks, and a case player where every code needs a quoted proof from the record
 - 2 tries per graded item, latest score counts; instructors can grant retakes
 - Instructor cohort view, admin invites, cohorts and CSV export
