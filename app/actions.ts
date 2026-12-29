@@ -99,6 +99,14 @@ const anonClient = () =>
     auth: { persistSession: false, autoRefreshToken: false, flowType: "implicit" },
   });
 
+/** Checks an emailed sign-in code on the server and sets the session cookies there. */
+export async function signInWithCode(email: string, code: string): Promise<{ error?: string }> {
+  const supabase = await supabaseServer();
+  const { error } = await supabase.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code.replace(/\s/g, ""), type: "email" });
+  if (error) return { error: "That code didn’t work. Use the newest code from your email, or request a new one." };
+  return {};
+}
+
 export type InviteState = { ok?: string; error?: string; link?: string };
 
 export async function inviteUser(_: InviteState, form: FormData): Promise<InviteState> {

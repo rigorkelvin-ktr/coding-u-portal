@@ -1,11 +1,8 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { supabaseBrowser } from "@/lib/supabase-browser";
-import { requestSignIn } from "@/app/actions";
+import { requestSignIn, signInWithCode } from "@/app/actions";
 
 export default function LoginForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [stage, setStage] = useState<"email" | "sent">("email");
@@ -24,11 +21,16 @@ export default function LoginForm() {
 
   async function verify(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
-    const { error } = await supabaseBrowser().auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
-    setBusy(false);
-    if (error) setMsg("That code didn’t work. Check it, or request a new one.");
-    else window.location.assign("/"); // full load so the server sees the new session
+    setMsg("");
+    const { error } = await signInWithCode(email, code);
+    if (error) {
+      setBusy(false);
+      setMsg(error);
+    } else {
+      window.location.assign("/"); // full load so the server sees the new session; stay busy so the code isn't sent twice
+    }
   }
 
   if (stage === "sent")
