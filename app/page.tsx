@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getProgram } from "@/lib/content";
+import { getProgram, totalHours } from "@/lib/content";
 import { loadProgress, moduleStates, nextStep, percentDone } from "@/lib/progress";
 import Landing from "@/components/Landing";
 import { currentUser } from "@/lib/session";
@@ -31,14 +31,14 @@ export default async function Dashboard() {
               <Link className="btn" href={next.href}>Continue</Link>
             </>
           ) : (
-            <h2 style={{ margin: ".2em 0" }}>You’re all caught up. New modules appear here as they open.</h2>
+            <h2 style={{ margin: ".2em 0" }}>You’re all caught up. New lessons appear here as they are added.</h2>
           )}
         </div>
         <div className="panel">
-          <p className="small mute" style={{ margin: 0 }}>Progress through the modules loaded so far</p>
+          <p className="small mute" style={{ margin: 0 }}>Progress through the lessons loaded so far</p>
           <div className="score" style={{ margin: ".2em 0" }}>{pct}%</div>
           <div className="prog"><i style={{ width: `${pct}%` }} /></div>
-          <p className="small mute">{current ? `Now on Module ${current.id}` : "All loaded modules passed"} · 72 hours in all</p>
+          <p className="small mute">{current ? `Now on ${current.weeks}` : "All weeks passed"} · {totalHours(program)} hours in all</p>
         </div>
       </div>
       <h2>Your scores</h2>
@@ -50,7 +50,7 @@ export default async function Dashboard() {
               const a = p.latest.get(i.id);
               return (
                 <tr key={i.id}>
-                  <td>Module {m.id} · {i.title}</td>
+                  <td>{m.weeks} · {i.title}</td>
                   <td>{a ? <span className={a.passed ? "ok" : "no"}>{a.score_pct}%{a.passed ? " · passed" : ""}</span> : <span className="mute">Not started</span>}</td>
                 </tr>
               );

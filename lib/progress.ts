@@ -56,7 +56,7 @@ export function nextStep(program: Program, p: Progress): { href: string; label: 
     if (states.get(m.id) !== "open") continue;
     const item = m.items.find((i) => !itemDone(p, i));
     if (item) return { href: `/${item.type}/${item.id}`, label: item.title };
-    return { href: `/module/${m.id}`, label: `Module ${m.id}: ${m.title}` };
+    return { href: `/module/${m.id}`, label: `${m.weeks}: ${m.title}` };
   }
   return null;
 }

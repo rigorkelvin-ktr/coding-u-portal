@@ -16,6 +16,5 @@ export default function ModuleRow({ m, state, next }: { m: Module; state: Module
       {tag}
     </>
   );
-  if (state === "locked") return <div className="mod locked" aria-disabled="true">{inner}</div>;
-  return <Link className={`mod${next ? " next" : ""}`} href={`/module/${m.id}`}>{inner}</Link>;
+  return <Link className={`mod${next ? " next" : ""}${state === "locked" ? " locked" : ""}`} href={`/module/${m.id}`}>{inner}</Link>;
 }

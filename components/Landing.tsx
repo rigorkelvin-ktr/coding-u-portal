@@ -3,9 +3,9 @@ import CourseBanner from "@/components/CourseBanner";
 import { allPrograms } from "@/lib/content";
 
 const STEPS = [
-  ["Explore", "the course page to see what each module covers."],
+  ["Explore", "the course page to see what each week covers."],
   ["Enroll", "and get your invitation by email."],
-  ["Learn", "one module at a time, at your own pace."],
+  ["Learn", "one week at a time, at your own pace."],
   ["Practice", "on case records that are graded right away."],
   ["Finish", "with the final competency check."],
 ];

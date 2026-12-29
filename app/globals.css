@@ -93,3 +93,6 @@ main{max-width:1240px;margin:auto;padding:28px 20px 80px}
 .watermark{position:fixed;inset:0;pointer-events:none;z-index:50}
 .noprint-note{display:none}
 @media print{.protected,.watermark{display:none!important}.noprint-note{display:block}}
+.mod.locked{opacity:1}.mod.locked .n,.mod.locked strong{color:var(--mute)}
+.days{padding-left:1.4em}.days li{margin:0 0 1.2em}.days h3{margin:0 0 .2em}.days p{margin:.3em 0}
+.scenario{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}.scenario summary{cursor:pointer;font-weight:600}

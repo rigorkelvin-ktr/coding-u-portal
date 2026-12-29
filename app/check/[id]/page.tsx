@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import Protected from "@/components/Protected";
-import { findItem, getProgram } from "@/lib/content";
+import { findItem, getProgram, passMark } from "@/lib/content";
 import type { CheckResult } from "@/lib/grading";
 import { loadProgress, moduleStates, triesLeft } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
@@ -22,9 +22,9 @@ export default async function CheckPage({ params }: { params: Promise<{ id: stri
   const left = triesLeft(program, p, id);
   return (
     <Protected label={watermarkLabel(me.email)}>
-      <p><Link href={`/module/${found.module.id}`}>Module {found.module.id}</Link></p>
+      <p><Link href={`/module/${found.module.id}`}>{found.module.weeks}</Link></p>
       <h1>{c.title}</h1>
-      <p className="mute">{c.questions.length} questions · pass at {found.module.passMark}% · {Math.max(0, left)} of {program.maxTries + (p.retakes.get(id) ?? 0)} tries left, latest score counts</p>
+      <p className="mute">{c.questions.length} questions · pass at {passMark(found)}% · {Math.max(0, left)} of {program.maxTries + (p.retakes.get(id) ?? 0)} tries left, latest score counts</p>
       {/* Questions go to the browser without answers; grading happens on the server. */}
       <CheckForm
         id={id}

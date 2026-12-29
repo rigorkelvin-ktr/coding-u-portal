@@ -21,9 +21,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   return (
     <Protected label={watermarkLabel(me.email)}>
     <article className="lesson">
-      <p><Link href={`/module/${found.module.id}`}>Module {found.module.id}</Link></p>
-      <h1>{found.module.title}</h1>
-      <p className="mute">{found.module.hours} hours · {found.module.weeks}</p>
+      <p><Link href={`/module/${found.module.id}`}>{found.module.weeks}</Link></p>
+      <h1>{found.item.title}</h1>
       {/* Lesson HTML is the program's own content, stored in the repository. */}
       <div dangerouslySetInnerHTML={{ __html: html }} />
       <div className="row" style={{ marginTop: 28 }}>

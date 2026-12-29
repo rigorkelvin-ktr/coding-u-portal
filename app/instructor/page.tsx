@@ -41,7 +41,7 @@ export default async function InstructorPage() {
       ) : (
         <div className="scroll">
           <table>
-            <thead><tr><th>Learner</th>{graded.map(({ m, i }) => <th key={i.id}>M{m.id} · {i.title.split(":")[0]}</th>)}<th>Last active</th><th>Action</th></tr></thead>
+            <thead><tr><th>Learner</th>{graded.map(({ m, i }) => <th key={i.id}>{m.weeks} · {i.title.split(":")[0]}</th>)}<th>Last active</th><th>Action</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.l.id}>
