@@ -107,6 +107,29 @@ export async function signInWithCode(email: string, code: string): Promise<{ err
   return {};
 }
 
+/** Email + password sign-in, checked on the server so the session cookies are set there. */
+export async function signInWithPassword(email: string, password: string): Promise<{ error?: string }> {
+  const supabase = await supabaseServer();
+  const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
+  if (error && /rate limit|too many/i.test(error.message)) return { error: "Too many tries. Wait a few minutes and try again." };
+  if (error) return { error: "Wrong email or password. First time here, or forgot it? Get a code by email below." };
+  return {};
+}
+
+/** Sets or changes the signed-in user's password. */
+export async function setPassword(password: string, confirm: string): Promise<{ error?: string }> {
+  if (password.length < 8) return { error: "Use at least 8 characters." };
+  if (password !== confirm) return { error: "The two passwords don’t match." };
+  const supabase = await supabaseServer();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return { error: "Your sign-in expired. Get a new code from the login page." };
+  const { error } = await supabase.auth.updateUser({ password, data: { has_password: true } });
+  if (error && /different from the old/i.test(error.message)) return { error: "Choose a password different from your current one." };
+  if (error && /weak|pwned|leaked/i.test(error.message)) return { error: "That password is too easy to guess. Try a longer one." };
+  if (error) return { error: error.message };
+  return {};
+}
+
 export type InviteState = { ok?: string; error?: string; link?: string };
 
 export async function inviteUser(_: InviteState, form: FormData): Promise<InviteState> {
@@ -132,11 +155,11 @@ export async function inviteUser(_: InviteState, form: FormData): Promise<Invite
       email,
       options: { redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/auth/confirm` },
     });
-    const link = data?.properties?.action_link;
-    if (link) return { ok: `${email} was added, but the email didn’t send. Copy this one-time sign-in link and send it to them yourself. It works once and expires in 1 hour.`, link };
+    const otp = data?.properties?.email_otp;
+    if (otp) return { ok: `${email} was added, but the email didn’t send. Send them this one-time code yourself. On the login page they click “First time here, or forgot your password?”, enter their email, click “I already have a code” and type it. It expires in 1 hour.`, link: otp };
     return { ok: `${email} was added, but the email didn’t send. They can sign in from the login page later.` };
   }
-  return { ok: `Invited ${email}. They’ve been sent a sign-in link.` };
+  return { ok: `Invited ${email}. They’ve been emailed a code to set up their password.` };
 }
 
 export async function createCohort(form: FormData) {
