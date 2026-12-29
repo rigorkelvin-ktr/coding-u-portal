@@ -36,7 +36,7 @@ export default function LoginForm() {
       <form onSubmit={verify} className="form">
         <p>If <strong>{email}</strong> has been invited, a sign-in code is on its way. Enter it below. Check your spam folder if it hasn’t arrived in a minute.</p>
         <label htmlFor="code">Sign-in code</label>
-        <input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} />
+        <input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={10} value={code} onChange={(e) => setCode(e.target.value)} />
         {msg && <p className="no">{msg}</p>}
         <div className="row">
           <button type="submit" disabled={busy || code.trim().length < 6}>Sign in with code</button>
