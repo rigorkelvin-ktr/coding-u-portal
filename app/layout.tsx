@@ -21,7 +21,7 @@ async function Nav() {
   return (
     <nav>
       {role === "learner" && (<><Link href="/">Dashboard</Link><Link href="/path">Study path</Link></>)}
-      {role !== "learner" && <Link href="/instructor">Cohort</Link>}
+      {role !== "learner" && (<><Link href="/path">Learner view</Link><Link href="/instructor">Cohort</Link></>)}
       {role === "admin" && <Link href="/admin">Admin</Link>}
       <form action="/auth/signout" method="post"><button type="submit">Sign out</button></form>
     </nav>
