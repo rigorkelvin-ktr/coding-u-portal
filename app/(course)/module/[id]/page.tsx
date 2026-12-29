@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Protected from "@/components/Protected";
 import { getProgram } from "@/lib/content";
 import { itemDone, loadProgress, moduleStates } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
 import { supabaseServer } from "@/lib/supabase-server";
-import { watermarkLabel } from "@/lib/watermark";
 
 export default async function ModulePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -18,8 +16,7 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
   const locked = moduleStates(program, p).get(m.id) === "locked";
   const s = m.syllabus;
   return (
-    <Protected label={watermarkLabel(me.email)}>
-      <p><Link href="/path">Study path</Link></p>
+    <>
       <h1>{m.weeks}: {m.title}</h1>
       <p className="mute">{m.hours} hours</p>
 
@@ -63,6 +60,6 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           <div className="zone"><p style={{ margin: 0 }}><strong>Remember:</strong> {s.reminder}</p></div>
         </div>
       )}
-    </Protected>
+    </>
   );
 }
