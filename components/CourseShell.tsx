@@ -12,6 +12,7 @@ const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={d} /></svg>
 );
 const TICK = "M1.5 6.5l3 3 6-7";
+const HOME = "M1 6l5-4.5L11 6M2.8 5v5.5h6.4V5";
 const LINES = "M1 2.5h10M1 6h10M1 9.5h6";
 
 export default function CourseShell(props: { title: string; weeks: Week[]; notes: Record<string, string>; children: React.ReactNode }) {
@@ -79,7 +80,7 @@ export default function CourseShell(props: { title: string; weeks: Week[]; notes
     <div className="player">
       <aside className={`side${menu ? " open" : ""}`} id="lessons" aria-label="Course lessons">
         <div className="side-head">
-          <Link className="side-title" href="/path">{props.title}</Link>
+          <Link className="side-title" href="/dashboard">{props.title}</Link>
           <div className="track" role="progressbar" aria-label="Course progress" aria-valuenow={done} aria-valuemin={0} aria-valuemax={items.length}>
             <i style={{ width: `${items.length ? (done / items.length) * 100 : 0}%` }} />
           </div>
@@ -87,6 +88,9 @@ export default function CourseShell(props: { title: string; weeks: Week[]; notes
           <input type="search" placeholder="Find a lesson" aria-label="Find a lesson" value={find} onChange={(e) => setFind(e.target.value)} />
         </div>
         <nav aria-label="Weeks and lessons">
+          <Link className="les dash" href="/dashboard" aria-current={path === "/dashboard" ? "page" : undefined} onClick={() => setMenu(false)}>
+            <span className="tick plain"><Icon d={HOME} /></span><span>Dashboard</span>
+          </Link>
           {shown.map(({ w, list }) => {
             const open = !!q || !!opened[w.id];
             return (
@@ -119,7 +123,7 @@ export default function CourseShell(props: { title: string; weeks: Week[]; notes
       <div className="stage">
         <div className="stage-top">
           <button type="button" className="ghost menu-btn" aria-expanded={menu} aria-controls="lessons" onClick={() => setMenu(true)}>Lessons</button>
-          <span className="crumb">{cur ? `${cur.week.label}: ${cur.week.title}` : "Study path"}</span>
+          <span className="crumb">{cur ? `${cur.week.label}: ${cur.week.title}` : path === "/dashboard" ? "Dashboard" : "Study path"}</span>
           {cur && <button type="button" className="ghost" ref={noteBtn} aria-expanded={notesOpen} onClick={() => setNotesOpen((o) => !o)}>Take notes</button>}
         </div>
         <div className="stage-body">
