@@ -34,8 +34,8 @@ export default function LoginForm() {
   if (stage === "sent")
     return (
       <form onSubmit={verify} className="form">
-        <p>If <strong>{email}</strong> has been invited, a sign-in link is on its way. Open it on any device. If your email also shows a 6-digit code, you can enter it here.</p>
-        <label htmlFor="code">6-digit code</label>
+        <p>If <strong>{email}</strong> has been invited, a sign-in code is on its way. Enter it below. Check your spam folder if it hasn’t arrived in a minute.</p>
+        <label htmlFor="code">Sign-in code</label>
         <input id="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value)} />
         {msg && <p className="no">{msg}</p>}
         <div className="row">
@@ -51,7 +51,7 @@ export default function LoginForm() {
       <input id="email" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
       {msg && <p className="no">{msg}</p>}
       <div className="row">
-        <button type="submit" disabled={busy}>Send sign-in link</button>
+        <button type="submit" disabled={busy}>Email me a code</button>
         <button type="button" className="ghost" onClick={() => email && setStage("sent")}>I already have a code</button>
       </div>
     </form>
