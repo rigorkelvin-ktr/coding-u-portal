@@ -21,7 +21,7 @@ export default async function CourseLayout({ children }: { children: React.React
     label: m.weeks,
     title: m.title,
     locked: states.get(m.id) === "locked",
-    items: m.items.map((i) => ({ id: i.id, type: i.type, title: i.title, done: itemDone(p, i) })),
+    items: m.items.map((i) => ({ id: i.id, type: i.type, title: i.title, day: i.day, done: itemDone(p, i) })),
   }));
   const notes = Object.fromEntries((saved.data ?? []).map((n) => [n.item_id.slice(5), String((n.data as { text?: string })?.text ?? "")]));
   return (

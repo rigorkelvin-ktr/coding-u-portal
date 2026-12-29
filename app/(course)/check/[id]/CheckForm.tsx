@@ -1,20 +1,28 @@
 "use client";
 import Link from "next/link";
-import { useState, useTransition } from "react";
-import { submitCheck } from "@/app/actions";
+import { useEffect, useRef, useState, useTransition } from "react";
+import { saveDraft, submitCheck } from "@/app/actions";
 import type { CheckResult } from "@/lib/grading";
 
 type Last = CheckResult & { passed: boolean; answers: number[] };
 
-export default function CheckForm(props: { id: string; questions: { q: string; options: string[] }[]; last: Last | null; canSubmit: boolean }) {
-  const [answers, setAnswers] = useState<number[]>(props.last?.answers ?? props.questions.map(() => -1));
+export default function CheckForm(props: { id: string; questions: { q: string; options: string[] }[]; last: Last | null; draft: number[] | null; canSubmit: boolean }) {
+  const [answers, setAnswers] = useState<number[]>(props.draft ?? props.last?.answers ?? props.questions.map(() => -1));
   const [result, setResult] = useState<Last | null>(props.last);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
 
+  // Keep unfinished answers, so a long quiz can be continued later.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    const t = setTimeout(() => { saveDraft(props.id, { answers }).catch(() => {}); }, 800);
+    return () => clearTimeout(t);
+  }, [answers, props.id]);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (answers.includes(-1)) { setError("Answer every question first."); return; }
+    if (answers.includes(-1)) { setError(`Answer every question first. Still open: ${answers.flatMap((a, i) => (a === -1 ? [i + 1] : [])).join(", ")}.`); return; }
     start(async () => {
       try {
         setError("");
@@ -40,7 +48,7 @@ export default function CheckForm(props: { id: string; questions: { q: string; o
           ))}
           {result && (
             <p className={`small ${result.rows[i].correct ? "ok" : "no"}`}>
-              {result.rows[i].correct ? "Correct." : `Answer: ${result.rows[i].answer}.`}{" "}
+              {result.rows[i].correct ? "Correct." : `Answer: ${result.rows[i].answer.replace(/\.$/, "")}.`}{" "}
               <span style={{ fontWeight: 400, color: "var(--mute)" }}>{result.rows[i].rationale}</span>
             </p>
           )}

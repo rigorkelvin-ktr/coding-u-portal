@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { Fragment, useEffect, useRef, useState, useTransition } from "react";
 import { markLessonDone, saveNote } from "@/app/actions";
 import type { ItemType } from "@/content/types";
 
-type Week = { id: string; label: string; title: string; locked: boolean; items: { id: string; type: ItemType; title: string; done: boolean }[] };
-type Page = { key: string; href: string; title: string; week: Week; type: ItemType | "syllabus"; done: boolean };
+type Week = { id: string; label: string; title: string; locked: boolean; items: { id: string; type: ItemType; title: string; day?: number; done: boolean }[] };
+type Page = { key: string; href: string; title: string; week: Week; type: ItemType | "syllabus"; day?: number; done: boolean };
 
 const Icon = ({ d }: { d: string }) => (
   <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={d} /></svg>
@@ -19,7 +19,7 @@ export default function CourseShell(props: { title: string; weeks: Week[]; notes
   const router = useRouter();
   const pages: Page[] = props.weeks.flatMap((w) => [
     { key: `week-${w.id}`, href: `/module/${w.id}`, title: "Syllabus", week: w, type: "syllabus" as const, done: false },
-    ...w.items.map((i) => ({ key: i.id, href: `/${i.type}/${i.id}`, title: i.title, week: w, type: i.type, done: i.done })),
+    ...w.items.map((i) => ({ key: i.id, href: `/${i.type}/${i.id}`, title: i.title, week: w, type: i.type, day: i.day, done: i.done })),
   ]);
   const at = pages.findIndex((x) => x.href === path);
   const cur: Page | undefined = pages[at];
@@ -95,16 +95,19 @@ export default function CourseShell(props: { title: string; weeks: Week[]; notes
                   <span><b>{w.label}{w.locked ? " · Locked" : ""}</b>{w.title}</span>
                   <Icon d={open ? "M2 8l4-4 4 4" : "M2 4l4 4 4-4"} />
                 </button>
-                {open && list.map((x) =>
-                  w.locked && x.type !== "syllabus" ? (
-                    <span className="les off" key={x.key}><span className="tick" />{x.title}</span>
+                {open && list.map((x, i) => (
+                  <Fragment key={x.key}>
+                  {x.day && x.day !== list[i - 1]?.day && <span className="day">Day {x.day}</span>}
+                  {w.locked && x.type !== "syllabus" ? (
+                    <span className="les off"><span className="tick" />{x.title}</span>
                   ) : (
-                    <Link className="les" key={x.key} href={x.href} aria-current={x === cur ? "page" : undefined} onClick={() => setMenu(false)}>
+                    <Link className="les" href={x.href} aria-current={x === cur ? "page" : undefined} onClick={() => setMenu(false)}>
                       {x.type === "syllabus" ? <span className="tick plain"><Icon d={LINES} /></span> : <span className="tick">{x.done && <Icon d={TICK} />}</span>}
                       <span>{x.title}{x.done && <span className="sr"> (complete)</span>}</span>
                     </Link>
-                  ),
-                )}
+                  )}
+                  </Fragment>
+                ))}
               </div>
             );
           })}
