@@ -1,18 +1,36 @@
-import type { Program } from "../types";
+import type { Item, Program } from "../types";
+import syllabus from "./syllabus.json";
+
+// Lessons, cases and checks loaded so far, by week. Learners' saved scores are tied to these ids,
+// so an item can move to another week but must keep its id.
+const ITEMS: Record<string, Item[]> = {
+  "1": [
+    { id: "lesson-1", type: "lesson", title: "Lesson: facility claim foundations" },
+    { id: "lesson-0", type: "lesson", title: "Lesson: the dissection method" },
+    { id: "case-1", type: "case", title: "Case 1: Laparoscopic cholecystectomy", passMark: 100 },
+    { id: "case-3", type: "case", title: "Case 3: Carpal tunnel release", passMark: 100 },
+    { id: "check-1", type: "check", title: "Foundation check (4 questions)", passMark: 80 },
+  ],
+};
+
+// Default pass mark for each week's graded items, from the curriculum's weekly assessments.
+const PASS_MARKS: Record<string, number> = { "1": 90, "2": 90, "3": 80, "4": 85, "5": 85, "6": 85, "7": 85, "8": 85, "9": 95, "10": 90 };
 
 export const program: Program = {
   id: "profee-sds",
-  title: "Profee to SDS and Observation Coding",
+  title: "Observation and Same-Day Surgery: Profee to Facility Coding",
   summary:
-    "A guided 9-week path through hospital outpatient same-day surgery and observation coding, ending in a 12-case competency check.",
+    "A 10-week, self-paced path for experienced profee coders: observation, same-day surgery across the major specialties, facility drug administration, and guided charting audits, ending in a 12-case final check.",
   maxTries: 2,
   publicPage: {
     slug: "medical-coding-sds-observation",
-    headline: "Same-Day Surgery and Observation Coding",
+    headline: "Observation and Same-Day Surgery Coding",
     objectives: [
       "Read an operative report the way a facility coder does, and prove every code with a sentence from the record.",
-      "Code same-day surgery and observation encounters for the hospital outpatient claim.",
-      "Finish with a 12-case competency check, passed at 90% overall.",
+      "Work out observation status and hours from the orders and the clock.",
+      "Code same-day surgery across GI, ENT, general, urology, GYN, eye, orthopedic, vascular and pain cases.",
+      "Code facility drug administration from the medication record.",
+      "Write compliant queries, and finish with a 12-case final check passed at 90% overall.",
     ],
     audience: [
       { who: "Profee coders", why: "moving from physician billing to the hospital outpatient side." },
@@ -21,32 +39,17 @@ export const program: Program = {
     ],
     fee: null,
   },
-  modules: [
-    {
-      id: "0", title: "Dissecting operative reports and charts", weeks: "Week 1", hours: 6,
-      assessment: "Level 1 cases 1 and 3, every code proven", passMark: 100,
-      items: [
-        { id: "lesson-0", type: "lesson", title: "Lesson: the dissection method" },
-        { id: "case-1", type: "case", title: "Case 1: Laparoscopic cholecystectomy" },
-        { id: "case-3", type: "case", title: "Case 3: Carpal tunnel release" },
-      ],
-    },
-    {
-      id: "1", title: "Facility claim foundations", weeks: "Weeks 1 to 2", hours: 6,
-      assessment: "Knowledge check, 80%", passMark: 80,
-      items: [
-        { id: "lesson-1", type: "lesson", title: "Lesson: facility claim foundations" },
-        { id: "check-1", type: "check", title: "Knowledge check (4 questions)" },
-      ],
-    },
-    { id: "2", title: "SDS procedure coding rules for the facility", weeks: "Weeks 2 to 3", hours: 10, assessment: "8 operative reports, 85%", passMark: 85, items: [] },
-    { id: "2B", title: "SDS specialty and body-system labs", weeks: "Weeks 3 to 5", hours: 12, assessment: "Level 2 cases plus 12 op reports, 85%", passMark: 85, items: [] },
-    { id: "3", title: "SDS diagnosis coding and the surgical record", weeks: "Week 5", hours: 4, assessment: "6 diagnosis scenarios, 85%", passMark: 85, items: [] },
-    { id: "4", title: "Observation status and the record", weeks: "Week 6", hours: 6, assessment: "Knowledge check plus status quiz, 80%", passMark: 80, items: [] },
-    { id: "5", title: "Observation hours and payment", weeks: "Weeks 6 to 7", hours: 10, assessment: "Level 3 case 8 plus 8 hour counts, 90% within 1 hour", passMark: 90, items: [] },
-    { id: "6", title: "Observation after surgery", weeks: "Week 8", hours: 4, assessment: "4 cases, 85%", passMark: 85, items: [] },
-    { id: "7", title: "Facility drug administration", weeks: "Weeks 8 to 9", hours: 6, assessment: "6 infusion timelines, 85%", passMark: 85, items: [] },
-    { id: "8", title: "Compliance, queries and profee crossover", weeks: "Week 9", hours: 4, assessment: "Written query plus self-audit, pass/fail", passMark: 100, items: [] },
-    { id: "F", title: "Final competency check", weeks: "Week 9", hours: 4, assessment: "12 full cases, 90% overall", passMark: 90, items: [] },
-  ],
+  grading: { weights: syllabus.weights, criticalErrors: syllabus.criticalErrors },
+  modules: syllabus.weeks.map((w) => ({
+    id: w.id,
+    title: w.short,
+    weeks: `Week ${w.id}`,
+    hours: w.hours,
+    topics: w.core,
+    assessment: w.evidence,
+    passMark: PASS_MARKS[w.id],
+    items: ITEMS[w.id] ?? [],
+    syllabus: { objectives: w.objectives, days: w.days, assessment: w.assessment, reminder: w.reminder },
+    scenarios: syllabus.scenarios.filter((s) => s.week === w.id),
+  })),
 };

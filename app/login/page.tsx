@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <ol>
           <li><strong>Study, then prove it.</strong> Every lesson leads to a check or a case.</li>
           <li><strong>Dissect real records.</strong> Every code you assign needs a quoted sentence from the chart.</li>
-          <li><strong>Move at your pace.</strong> The next module opens as soon as you pass the last one.</li>
+          <li><strong>Move at your pace.</strong> The next week opens as soon as you pass the last one.</li>
         </ol>
       </div>
       <div className="zone" style={{ padding: 28 }}>

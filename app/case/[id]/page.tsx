@@ -24,7 +24,7 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
   const allowed = program.maxTries + (p.retakes.get(id) ?? 0);
   return (
     <Protected label={watermarkLabel(me.email)}>
-      <p><Link href={`/module/${found.module.id}`}>Module {found.module.id}</Link></p>
+      <p><Link href={`/module/${found.module.id}`}>{found.module.weeks}</Link></p>
       <h1>{c.title}</h1>
       <p className="mute">
         Level {c.level} · Pass when every code matches the key and every code has a quoted proof · {Math.max(0, triesLeft(program, p, id))} of {allowed} tries left, latest score counts

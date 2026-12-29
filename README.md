@@ -1,10 +1,10 @@
 # Coding U portal
 
-Invite-only learning portal for medical coding programs. First program: **Profee to SDS and Observation Coding**.
+Invite-only learning portal for medical coding programs. First program: **Observation and Same-Day Surgery: Profee to Facility Coding** (10 weeks, 150 hours).
 
 - Public home page (`/`, signed out) and course pages (`/courses/<slug>`), written in each program's `publicPage`
 - Passwordless sign-in (email link or 6-digit code), invite-only
-- Study path: each module opens as soon as the one before it is passed
+- Study path: each week opens as soon as the one before it is passed; the syllabus of every week can be read at any time
 - Lessons, auto-graded knowledge checks, and a case player where every code needs a quoted proof from the record
 - 2 tries per graded item, latest score counts; instructors can grant retakes
 - Instructor cohort view, admin invites, cohorts and CSV export

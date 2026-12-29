@@ -1,0 +1,718 @@
+{
+ "weeks": [
+  {
+   "id": "1",
+   "title": "Hospital Outpatient Facility Foundations, Record Dissection, & Outpatient ICD-10-CM Coding",
+   "hours": 15,
+   "objectives": [
+    "Differentiate professional versus institutional facility coding across HOPD, inpatient, and ASC settings, apply key Profee-to-Facility shifts ('habits to unlearn', no global package, no anesthesia CPT, no modifier 51, hospital visit criteria/G0463), and explain UB-04/CMS-1450, 837I, Type of Bill 13X, revenue codes, and service-line reporting.",
+    "Apply the core record-dissection method across hospital outpatient records—three-pass operative report annotation (header, action verbs, details), nine dissection questions, and clock-based observation dissection—enforcing the 'No quote, no code' proof rule.",
+    "Apply FY 2027 ICD-10-CM Official Guidelines—including general conventions, presumed linkages, Section IV outpatient/ambulatory surgery rules, and pathology-hold policy—to select and sequence first-listed diagnoses, uncertain diagnoses, symptoms, and coexisting chronic conditions.",
+    "Code injuries (7th character by phase of care) and drug events (poisoning, adverse effect, underdosing), verify qualified provider documentation, and identify when to issue a compliant query or escalate under organizational policy."
+   ],
+   "days": [
+    {
+     "title": "Setting and role, claim architecture",
+     "focus": "Compare ProFee, HOPD facility, inpatient facility, and ASC settings; map physician versus hospital coding ownership. Review CMS-1500/837P versus UB-04/CMS-1450/837I, major claim fields, dates, units, and Type of Bill 13X. Drill core Profee-to-Facility shifts: no global surgical package, no anesthesia CPT codes (00100–01999), no profee modifiers (26, TC, 51, 80, 62, AS), hospital-criteria ED/clinic visit leveling (Medicare G0463), and why packaged items (SI N) are still coded and charged.",
+     "output": "Setting/claim decision tree, Profee-vs-Facility habit checklist, and labeled sample TOB 13X institutional claim."
+    },
+    {
+     "title": "Revenue and service lines, record navigation",
+     "focus": "Map key hospital revenue codes (0360 OR, 0370 anesthesia, 0710 recovery, 0762 observation, 0450 ED, 0278 implants, 0636 drugs, 0250 pharmacy, 0272 sterile supply) and charge-capture vs coding ownership. Navigate core records (orders, H&P, ED, nursing, MAR, op report, anesthesia, PACU, discharge) and learn the Core Record Dissection Method: three-pass highlighter annotation (yellow header, green action verbs, blue details), nine dissection questions, clock-based observation dissection, and the 'No quote, no code' proof rule.",
+     "output": "Outpatient encounter mapped to facility service lines, source-document checklist, and two Level 1 dissection worksheets with quoted proofs."
+    },
+    {
+     "title": "Integration check, foundation assessment, official rules",
+     "focus": "Compare a physician professional claim with its related facility claim to spot duplicate assumptions and scope boundaries, then complete the facility foundations checkpoint. Transition to FY 2027 ICD-10-CM Official Guidelines: Index/Tabular verification, specificity, laterality, combination codes, Excludes1/Excludes2, code-first/use-additional notes, presumed linkages (HTN with CKD/heart disease, diabetes 'with' conditions), and qualified provider documentation rules (MD/DO/NP/PA vs narrow exceptions).",
+     "output": "Foundation checkpoint quiz + facility encounter map + ICD-10-CM tabular-validation and linkage worksheet."
+    },
+    {
+     "title": "Section IV guidelines, first-listed and uncertain diagnoses",
+     "focus": "Apply Section IV outpatient and ambulatory surgery diagnosis guidelines across ED, observation, and SDS encounters: first-listed diagnosis (reason for encounter/surgery first; confirmed post-op diagnosis when different), pathology-hold workflow (holding SDS claims for final pathology vs D49.2 if forced), screening-with-findings sequencing (Z-code first), Z03 rule-out boundaries, and outpatient uncertain-diagnosis rules ('probable,' 'suspected,' 'rule out' → code symptoms). Reconcile ED, progress, consult, and final discharge assessments.",
+     "output": "Four encounter vignettes, six ambulatory surgery/pathology-hold scenarios, and eight resolved uncertain-diagnosis drills with quoted proofs."
+    },
+    {
+     "title": "Additional conditions, queries, weekly assessments",
+     "focus": "Review signs/symptoms, incidental abnormal findings, chronic conditions affecting care, history/status Z codes (Z79.-, Z87.-, tobacco, device/transplant), Chapter 15 orientation, injury 7th-character phase-of-care rules (A/D/S + external cause/place per policy), and drug-event sequencing (poisoning vs adverse effect vs underdosing corroborated with MAR/med rec). Practice identifying conflicting/unsupported documentation for compliant queries, followed by the Week 1 consolidated assessment.",
+     "output": "Two-record diagnosis matrix (including injury/drug-event drills), query decision brief, and Week 1 consolidated 30-question quiz + diagnosis rationale workbook."
+    }
+   ],
+   "assessment": "Day 3 foundation checkpoint (suggested pass: 80%) plus consolidated Week 1 assessment: 30-question quiz and outpatient diagnosis/dissection case set with quoted proofs and query decisions (suggested 90% target before advancing to Observation).",
+   "reminder": "Do not mistake the surgeon’s professional CPT claim for the hospital’s facility claim or bring Profee habits (modifier 51, anesthesia CPT, global surgical package) onto the UB-04. Enforce 'No quote, no code' on every worksheet, hold SDS claims for final pathology per policy, and never code outpatient uncertain diagnoses as established conditions.",
+   "short": "Facility foundations, record dissection & outpatient dx",
+   "core": "ProFee vs facility ('habits to unlearn', G0463); UB-04/837I & TOB 13X; revenue/service lines; 3-pass/9-question record dissection ('No quote, no code'); FY 2027 ICD-10-CM & Section IV; pathology hold; presumed linkages; injuries & drug events",
+   "evidence": "Foundation checkpoint + encounter map + dissection & dx rationale workbook"
+  },
+  {
+   "id": "2",
+   "title": "Observation Services: Fundamentals, Time Math, Billing, & Complex Case Application",
+   "hours": 15,
+   "objectives": [
+    "Define outpatient observation status, distinguish it from ED care, inpatient admission, and routine post-procedure recovery, validate practitioner orders across seven non-interchangeable timestamps, and recognize Medicare Two-Midnight Rule, Condition Code 44, MOON, and 3-day SNF rule escalation triggers.",
+    "Calculate reportable observation hours accurately from approved source timestamps using clock-based dissection, applying carve-outs for active-monitoring procedures, interruptions, cross-midnight episodes, Condition Code 44 start times, and inpatient conversion stops.",
+    "Assign HCPCS G0378 and G0379, map ED-to-observation, clinic, and direct-referral entry pathways with revenue code 0762 onto Type of Bill 13X claims, and distinguish routine post-op recovery and non-covered standing post-op orders from separately reportable observation under CY 2027 OPPS (C-APC 8011 and IPO list phase-out).",
+    "Synthesize status/order verification, hourly unit math, outpatient and Chapter 15 diagnosis guidelines across cardiac (chest pain, CAD/angina), obstetric triage, and common medical/injury/drug-event observation cases to clear the Observation competency gate."
+   ],
+   "days": [
+    {
+     "title": "Status, orders, and sources",
+     "focus": "Define outpatient observation vs ED visits, inpatient admission, and routine surgical recovery. Validate observation order authority, wording ('admit' without status requires query), and seven non-interchangeable timestamps (ED arrival, order time, care start, room arrival, discharge order, end of medically necessary services, physical departure). Cover Medicare Two-Midnight Rule awareness (UR routing), Condition Code 44 (UR inpatient-to-outpatient conversion before discharge with attending concurrence—hours start at new outpatient order), MOON (>24 hrs, due ≤36 hrs + appeal awareness), and Medicare 3-day SNF rule.",
+     "output": "Observation status/CC44/MOON decision flowchart + clock-based timeline reconstruction and annotated source-evidence record."
+    },
+    {
+     "title": "Timelines, carve-outs, and hourly unit math",
+     "focus": "Apply CMS start-time rules (when observation care begins under the order—never ED arrival or before the order) and stop-time rules (end of medically necessary care, excluding transport/bed wait time). Calculate elapsed time, nearest-hour rounding, active-monitoring carve-outs (stress test, colonoscopy, chemo, off-unit unmonitored time) vs non-carve-outs (CXR, labs), cross-midnight episodes, CC44 start adjustments, and inpatient conversion stops.",
+     "output": "10-item observation timeline and hourly unit math test (including <8-hour, CC44, and multi-carve-out cases) with quoted time proofs."
+    },
+    {
+     "title": "Codes, entry pathways, and TOB 13X mapping",
+     "focus": "Apply HCPCS G0378 (observation per hour under rev 0762 on one line dated start day) and G0379 (1 unit direct referral without ED, clinic, or critical care visit). Map ED-to-observation, clinic-to-observation (G0463), critical care (99291), and direct-referral entry pathways onto TOB 13X institutional claim lines, verifying qualifying J2 visits, line dates, units, and claim context.",
+     "output": "Entry-pathway comparison matrix and completed TOB 13X code/line-item mapping exercise."
+    },
+    {
+     "title": "Surgery, medical necessity, and CY 2027 OPPS",
+     "focus": "Apply the Recovery vs Observation After Surgery decision tree: routine prep/recovery is packaged; standing post-op observation orders are NOT covered (flag for review); separately reportable observation requires a documented complication/new clinical problem and separate order starting after normal recovery ends. Review J1/T packaging of post-op observation (still coded/charged), post-op complication diagnosis sequencing, CY 2027 Inpatient-Only (IPO) list phase-out (637 procedures removed), medical necessity vs elapsed time, and the 4-point CY 2027 C-APC 8011 checklist.",
+     "output": "Four audited post-surgery/observation records (including standing-order trap) + CY 2027 OPPS C-APC 8011 eligibility worksheet."
+    },
+    {
+     "title": "Integrated synthesis and competency gate",
+     "focus": "Complete an unseen multi-scenario Observation set combining clock-based dissection, carve-out math, TOB 13X mapping, outpatient/Chapter 15 diagnosis rules, and escalations across cardiac chest pain (OBS-01/02), CAD with/without angina (OBS-03/04), obstetric triage (OBS-05/06/07), and expanded medical presentations (syncope/dehydration, COPD exacerbation, acute-on-chronic HF with HTN linkage, RLQ pain, concussion/injury, lisinopril adverse effect, direct referral, post-op vomiting — OBS-08 to OBS-11).",
+     "output": "Competency gate submission: 30-item Observation CFU quiz + integrated multi-case Observation practical packet with quoted proofs and self-audit log."
+    }
+   ],
+   "assessment": "Observation Competency Gate: 10-item time/carve-out test (Day 2), 30-item Observation CFU quiz, and integrated multi-case practical spanning cardiac, obstetric triage, post-op, CC44, and medical/injury/drug-event stays. Suggested pass: ≥90% (within 1 hour on time math) with zero critical unsupported-status, standing-order, or unsupported-diagnosis errors.",
+   "reminder": "Never infer observation status or hours from bed placement, ED arrival, or waiting time—follow the valid order, care start/stop quotes, and carve-out rules. Coders verify status and Condition Code 44 but do not decide them (route to UR). Treat CY 2027 C-APC 8011 strictly as a Medicare OPPS payment rule, not a definition of medical necessity.",
+   "short": "Observation coding, regulatory rules & case application",
+   "core": "Status, orders & 7 timestamps; Two-Midnight Rule, Condition Code 44, MOON & 3-day SNF rule; carve-outs & hourly unit math; G0378/G0379 & TOB 13X; post-op surgery vs observation (standing orders, J1 packaging) & CY 2027 OPPS (C-APC 8011, IPO phase-out); cardiac, OB triage & general obs cases",
+   "evidence": "10-item time math test + 30-item CFU + Observation competency gate"
+  },
+  {
+   "id": "3",
+   "title": "Facility SDS Procedure Rules, GI Endoscopy, & ENT/Respiratory SDS Coding",
+   "hours": 15,
+   "objectives": [
+    "Translate operative report dissection answers into hospital outpatient SDS claim lines using OPPS status indicators (J1 comprehensive APC vs T multiple-procedure discount vs S/N/Q1–Q4), facility modifiers (73, 74, 52, 25, 50/RT/LT, 58/78/79, 76/77, PT, XS/59), device HCPCS C-codes (rev 0278), and the hospital outpatient NCCI PTP table.",
+    "Abstract colonoscopy, EGD, bronchoscopy, and ENT/auditory procedures from operative reports, anesthesia records, and pathology reports—distinguishing screening vs diagnostic/therapeutic intent, technique per lesion, incomplete colonoscopy rules, and integral diagnostic components.",
+    "Apply specialty dissection traps for GI endoscopy and ENT/respiratory surgery, verifying anatomic site, laterality/bilateral indicators, EBUS vs transbronchial biopsy, and pathology-hold workflows."
+   ],
+   "days": [
+    {
+     "title": "Facility SDS procedure rules & modifiers",
+     "focus": "Convert nine-question op-report dissection answers into facility claim lines: J1 C-APC packaging vs status T multiple-procedure discount (I/OCE discounts automatically—never add modifier 51) vs S/N/Q1–Q4. Master facility-only discontinued/reduced modifiers (73 before anesthesia [50%], 74 after anesthesia/start [100%] including moderate sedation, 52 reduced no-anesthesia/radiology) verified via the anesthesia record; device-intensive HCPCS C-codes (rev 0278); facility modifiers (25, 27, 50/RT/LT, 58/78/79, 76/77, anatomic, PT); and the hospital outpatient NCCI PTP table.",
+     "output": "Eight-case SDS mechanics drill (J1, multi-T, discontinued 73/74, device C-code) predicting status indicators and primary payment drivers."
+    },
+    {
+     "title": "Colonoscopy & GI endoscopy traps",
+     "focus": "Review screening vs diagnostic/therapeutic colonoscopy (Z12.11 first + Medicare Modifier PT when converted), technique per lesion (snare vs hot/cold forceps vs ablation + XS for separate lesions), extent reached (incomplete colonoscopy: 73/74 vs flexible sigmoidoscopy if scope does not pass splenic flexure), and pathology holds (adenoma D12.- vs hyperplastic polyp K62.1/K63.5).",
+     "output": "Colonoscopy dissection packet: screening-only, converted-to-therapeutic multi-technique (with pathology hold), and incomplete variants."
+    },
+    {
+     "title": "EGD & combined GI endoscopy",
+     "focus": "Review EGD for dysphagia/reflux/bleeding with biopsy and/or dilation. Abstract anatomic site, technique, and diagnostic components integral to therapeutic work; resolve combined colonoscopy/EGD procedures using current hospital outpatient NCCI PTP edits and payer rules.",
+     "output": "EGD and combined GI endoscopy dissection worksheets with NCCI edit-check rationale."
+    },
+    {
+     "title": "ENT, auditory, & respiratory SDS",
+     "focus": "Abstract flexible bronchoscopy (airway inspection, BAL, brushing, transbronchial biopsy vs EBUS, imaging guidance, lobe/laterality) plus core hospital ENT/auditory SDS procedures: age-based tonsillectomy and adenoidectomy, nasal/sinus endoscopy families and NCCI pairs, septoplasty, tympanostomy and ear surgery, verifying bilateral indicator rules (50 vs RT/LT).",
+     "output": "Bronchoscopy and ENT/sinus endoscopy dissection sheets with bilateral-indicator and bundling matrix."
+    },
+    {
+     "title": "GI, ENT, & respiratory case lab",
+     "focus": "Independently dissect and code a mixed set of colonoscopy, EGD, bronchoscopy, and ENT/sinus operative reports (including a discontinued 73/74 or changed-plan variant) applying the GI/respiratory specialty traps during the blue detail pass and enforcing 'No quote, no code.'",
+     "output": "Four-to-five coded SDS case submissions with quoted proof worksheets and self-audit log."
+    }
+   ],
+   "assessment": "Facility SDS rules check (80%) plus four-specialty op-report dissection practical (colonoscopy, EGD, bronchoscopy, ENT/sinus); scored on indication, actual service performed, modifiers (PT/XS/73/74), pathology-hold logic, and quoted proofs.",
+   "reminder": "Code the documented service actually performed from the operative description—never from the summary line or scheduled title alone. Verify anesthesia start times on the anesthesia record for 73 vs 74 decisions, use the hospital outpatient NCCI PTP table, and never report physician modifier 51 on Medicare facility claims.",
+   "short": "Facility SDS rules, GI endoscopy & ENT/respiratory SDS",
+   "core": "Facility SDS mechanics (J1 vs T, modifiers 73/74/52, C-codes, 58/78/79, PT, hospital PTP table); colonoscopy (screening-to-therapeutic, incomplete); EGD & combined GI; bronchoscopy/EBUS & ENT/auditory (tonsillectomy, sinus endoscopy, ear surgery)",
+   "evidence": "SDS mechanics check + 4-specialty op-report dissection portfolio"
+  },
+  {
+   "id": "4",
+   "title": "General Surgery, Integumentary, Urology/GYN, & Ophthalmology SDS Coding",
+   "hours": 15,
+   "objectives": [
+    "Apply three-pass dissection and current CPT/HCPCS rules across integumentary/soft tissue, breast (mastectomy), gynecology, general abdominal surgery, urology, and ophthalmology operative reports.",
+    "Abstract procedure extent, route/approach, conversion to open, lesion excised diameter with margins, defect size, laterality, closure complexity, and device C-codes—distinguishing integral steps from separately reportable work.",
+    "Apply specialty dissection traps (never adding skin lesion sizes together, pathology hold before assigning neoplasm/malignant excision codes, initial vs recurrent hernia, hydronephrosis-with-stone combination coding, and complex cataract documentation criteria)."
+   ],
+   "days": [
+    {
+     "title": "Integumentary, soft tissue, & breast (mastectomy)",
+     "focus": "Dissect skin lesion excisions (excised diameter including margins, benign vs malignant series, never add lesion sizes together, pathology-hold policy / D49.2 fallback), subcutaneous soft-tissue tumor/lipoma excisions (Musculoskeletal vs Integumentary, layered closure inclusion rules), debridement by depth/area, and I&D. Pair with unilateral mastectomy extent (total/simple vs modified radical), laterality, sentinel lymph node procedures, and reconstruction.",
+     "output": "Multi-lesion lipoma/skin excision dissection (with pathology-hold variant) and mastectomy extent decision worksheet."
+    },
+    {
+     "title": "Gynecology & hysterectomy",
+     "focus": "Complete open abdominal and laparoscopic hysterectomy cases (total vs supracervical, uterine/cervical structures, adnexal work, conversion to open). Integrate high-volume outpatient GYN SDS procedures: hysteroscopy bundling rules, D&C, LEEP, and laparoscopic tubal procedures.",
+     "output": "Two route-specific hysterectomy worksheets plus minor GYN (hysteroscopy/LEEP/D&C) bundling comparison."
+    },
+    {
+     "title": "General abdominal surgery (appendectomy, cholecystectomy, hernia)",
+     "focus": "Dissect laparoscopic appendectomy and laparoscopic cholecystectomy (actual approach, conversion to open, intraoperative cholangiography, cancelled surgery 73/74 variant). Dissect inguinal and ventral/incisional hernia repairs: initial vs recurrent trap (check indications/history!), reducible/incarcerated/strangulated, defect size, open vs laparoscopic approach, and mesh inclusion rules.",
+     "output": "Appendectomy, cholecystectomy (standard + cancelled 73/74), and recurrent hernia dissection worksheets."
+    },
+    {
+     "title": "Urology (cystoscopy, lithotripsy, stents, & TURBT)",
+     "focus": "Distinguish bladder litholapaxy from ureteroscopic stone fragmentation/extraction; dissect cystoscopy with ureteral stent insertion vs exchange vs removal (plus ureteral stent device C-codes), retrograde pyelogram bundling, hydronephrosis-with-stone combination coding (N13.2 Excludes1 trap), TURBT, vasectomy, and ureteral laterality.",
+     "output": "Urology anatomy/service matrix covering cystoscopy/lithotripsy, stent placement with C-code, and TURBT."
+    },
+    {
+     "title": "Ophthalmology & multi-specialty case lab",
+     "focus": "Dissect cataract extraction with IOL implantation—applying documented complex-cataract criteria (iris expansion device, capsular support ring—not simply 'difficult')—plus eyelid procedures (modifiers E1–E4, functional vs cosmetic blepharoplasty), retinal procedures, and strict eye laterality. Complete a multi-specialty practical spanning Week 4 families.",
+     "output": "Ophthalmology worksheet + Week 4 multi-specialty SDS dissection packet with facility-line and C-code validation."
+    }
+   ],
+   "assessment": "Multi-specialty SDS practical spanning integumentary/soft tissue, breast, GYN, general abdominal/hernia, urology, and ophthalmology (85%+ target). All assignments must include quoted proofs and current-year codebook/NCCI support.",
+   "reminder": "Use licensed current-year CPT materials. Never add multiple skin lesion diameters together, always verify recurrent hernia history in the indications/findings, confirm complex cataract criteria before upgrading, and hold claims for final pathology when behavior determines the CPT/ICD-10-CM code family.",
+   "short": "General surgery, integumentary, urology/GYN & eye SDS",
+   "core": "Skin lesion excision (margins, pathology hold), lipoma/soft-tissue, debridement & mastectomy; open/laparoscopic hysterectomy & minor GYN (hysteroscopy, D&C, LEEP); appendectomy, cholecystectomy (73/74 variant) & hernia; urology (cystoscopy, lithotripsy, stents/C-codes, TURBT); ophthalmology (routine vs complex cataract, eyelid E1–E4, retinal)",
+   "evidence": "Multi-specialty SDS dissection worksheets + code-validation log"
+  },
+  {
+   "id": "5",
+   "title": "Orthopedic, Cardiovascular/Vascular Access, & Nervous System/Pain SDS Coding",
+   "hours": 15,
+   "objectives": [
+    "Dissect and code orthopedic SDS operative reports—arthrodesis, primary/revision joint arthroplasty, knee/shoulder arthroscopy, meniscectomy, ACL reconstruction, fracture care, joint injections, and tendon repair—applying laterality, compartment/level rules, G0289, and implant/anchor C-codes.",
+    "Abstract cardiovascular and vascular access SDS procedures (implantable port placement/removal with C1788, AV fistula creation, varicose vein ablation, and outpatient diagnostic angiography), identifying device-intensive rules, imaging bundling, and SDS vs cath-lab scope.",
+    "Abstract nervous system and pain management SDS procedures (open vs endoscopic carpal tunnel release, peripheral nerve decompression, epidural/facet injections, nerve blocks, and spinal cord stimulator trials), verifying spinal levels, laterality, included imaging, and stimulator device C-codes."
+   ],
+   "days": [
+    {
+     "title": "Arthrodesis & joint arthroplasty",
+     "focus": "Dissect foot/ankle or spinal arthrodesis (joint/level, number of levels, approach, bone graft source, fixation, laterality) and compare primary versus revision total joint arthroplasty (components, implant documentation, joint device C-codes such as C1776, and charge-capture boundaries).",
+     "output": "Arthrodesis and primary/revision arthroplasty dissection worksheets with implant C-code mapping."
+    },
+    {
+     "title": "Arthroscopy, meniscectomy, ACL, & expanded orthopedics",
+     "focus": "Dissect knee arthroscopy with partial medial/lateral meniscectomy (integral diagnostic arthroscopy and same-knee chondroplasty bundling vs Medicare G0289 for a separate compartment) and arthroscopic ACL reconstruction (graft source, fixation, anchor C-codes such as C1713, separate meniscal work). Expand to shoulder arthroscopy, open vs closed fracture treatment, joint injections with imaging guidance, and tendon repair.",
+     "output": "Knee/shoulder arthroscopy, ACL, and fracture/tendon dissection packet with bundling and C-code rationale."
+    },
+    {
+     "title": "Cardiovascular & vascular access SDS",
+     "focus": "Dissect high-volume hospital outpatient vascular access and cardiovascular SDS procedures: implantable venous access port placement and removal (device-intensive requirement for C1788), AV fistula creation, varicose vein ablation (first vs subsequent vein rules), imaging guidance bundling, and outpatient diagnostic angiography (identifying when cath-lab cases fall within SDS scope).",
+     "output": "Cardiovascular/vascular access dissection worksheets (port placement with C1788, AV fistula, vein ablation) with imaging-bundling check."
+    },
+    {
+     "title": "Nervous system & pain management SDS",
+     "focus": "Dissect hand/nerve and interventional pain procedures: open versus endoscopic carpal tunnel release (specialty trap: endoscopic requires scope documentation), peripheral nerve decompression, epidural and facet joint injections (counting spinal levels, laterality, and bundled fluoroscopic/imaging guidance), nerve blocks, and spinal cord stimulator trials (lead and generator device C-codes).",
+     "output": "Carpal tunnel (open vs endoscopic comparison) and pain-management injection/SCS dissection worksheets."
+    },
+    {
+     "title": "Multi-specialty complex SDS case lab",
+     "focus": "Complete four-to-six complex orthopedic, vascular access, and nervous/pain SDS cases; resolve multiple-procedure NCCI edits, verify device-intensive C-code pairs, check level/laterality specificity, and document whether each component is integral, separately reportable, packaged, or requires escalation.",
+     "output": "Complex multi-specialty SDS portfolio with quoted proofs, NCCI/C-code rationale, and self-audit log."
+    }
+   ],
+   "assessment": "Complex SDS exam across orthopedics (arthrodesis, arthroplasty, meniscectomy, ACL, fracture), vascular access (port/AV fistula/ablation), and nervous/pain (carpal tunnel, spinal injections). Critical errors: unsupported approach/laterality, missing required device C-code, or modifier 59/X used solely to bypass an edit.",
+   "reminder": "Do not use modifier 59 or X{EPSU} unless documentation supports a distinct service and the hospital outpatient NCCI modifier indicator permits it. Verify device-intensive C-codes (rev 0278) against the operative description—never code solely from an implant invoice or preference card.",
+   "short": "Orthopedic, vascular access & nervous system/pain SDS",
+   "core": "Arthrodesis & joint arthroplasty; knee/shoulder arthroscopy, meniscectomy, G0289, ACL, fracture care & tendon repair; cardiovascular/vascular access (ports/C1788, AV fistula, vein ablation, angiography); nervous/pain (carpal tunnel, nerve decompression, epidural/facet injections, SCS trials)",
+   "evidence": "Complex multi-specialty SDS portfolio + C-code/NCCI edit rationale"
+  },
+  {
+   "id": "6",
+   "title": "Facility Drug Administration, NCCI/MUE, I/OCE, & OPPS/APC Payment Concepts",
+   "hours": 15,
+   "objectives": [
+    "Dissect the Medication Administration Record (MAR) to code facility injections, infusions, and hydration (CPT 96360–96379, chemotherapy codes, facility-only 96376, and HCPCS J-code drug units under rev 0636) using the 7-tier facility hierarchy and one-initial-per-encounter rule.",
+    "Apply hospital outpatient NCCI PTP edits, MUE adjudication limits, and Integrated Outpatient Code Editor (I/OCE) rules, distinguishing coding dispositions from documentation, charge-capture, and billing issues.",
+    "Interpret the full OPPS status indicator taxonomy (J1, J2, T, S, V, N, Q1–Q4, C, E1/E2, G/H/K), APC/C-APC packaging and complexity adjustments, CY 2027 OPPS/ASC Final Rule & IPO phase-out updates, and Medicare vs commercial payer contracts."
+   ],
+   "days": [
+    {
+     "title": "Facility drug administration: MAR dissection & hierarchy",
+     "focus": "Explain why hospitals—not physicians—report facility drug administration (CPT 96360–96379, chemo codes, J-codes under rev 0636). Dissect the MAR for route, dose, start/stop times, and missing stop-time policies (defaulting to push/injection or querying per policy). Apply the 7-tier Facility Hierarchy (1. chemo infusion → 2. chemo push → 3. chemo injection → 4. therapeutic infusion → 5. therapeutic push → 6. therapeutic injection → 7. hydration—not chronological order!) and one initial service per encounter (multi-day observation = 1 encounter; 2nd initial only for medically necessary separate IV site with XU/59).",
+     "output": "Annotated MAR dissection worksheets ranking drug lines by the 7-tier facility hierarchy."
+    },
+    {
+     "title": "Drug admin timing, facility-only 96376, hydration, & J-codes",
+     "focus": "Apply facility timing thresholds: infusion (>15 min) vs push (≤15 min); each additional hour (>30 min beyond prior hour); hydration (>31 min, never coded when concurrent with a drug infusion or KVO). Apply facility-only code 96376 (repeat sequential IV push of the same drug >30 min after first push) and convert doses to exact HCPCS J-code units (e.g., ondansetron J2405 per 1 mg; normal saline J7030), reporting drugs even when administration is packaged.",
+     "output": "Six completed MAR infusion/hydration timelines (including missing stop time, 2 IV sites, concurrent hydration, and 96376) with J-code unit math."
+    },
+    {
+     "title": "NCCI hospital outpatient PTP edits & MUEs",
+     "focus": "Navigate the Hospital Outpatient NCCI PTP edit table (contrasted with the practitioner table), modifier indicators (0 never bypassed; 1 allowed with supported 59/XE/XS/XP/XU), MUE concepts, drug/procedure unit edits, and bilateral/anatomic modifier interactions.",
+     "output": "Curated hospital outpatient NCCI PTP & MUE edit-resolution worksheet."
+    },
+    {
+     "title": "I/OCE, OPPS status indicators, & CY 2027 payment policy",
+     "focus": "Review Integrated OCE (I/OCE) functions, edit flags, automatic T discounting, and inpatient-only (SI C) flags. Master all core OPPS status indicators (J1, J2, T, S, V, N, Q1–Q4, C, E1/E2, G/H/K), APC groupings, complexity adjustments, CY 2027 OPPS/ASC Final Rule updates (C-APC 8011, 637 IPO removals, Addendum B verification), and Medicare OPPS vs commercial payer (case rate / % of charges) rules.",
+     "output": "Status-indicator classification matrix + one-page CY 2027 OPPS/IPO policy update brief."
+    },
+    {
+     "title": "Edit-resolution & drug-administration integration lab",
+     "focus": "Complete a mixed outpatient claim-edit and MAR-timeline lab combining Observation, SDS, drug administration, and device lines; document whether each issue is coding, documentation, charge capture, or billing, and predict the primary APC/C-APC driver.",
+     "output": "Integrated edit-disposition and payment-prediction log (85%+ target)."
+    }
+   ],
+   "assessment": "Six-timeline MAR drug administration test (85%+) plus NCCI/I/OCE/OPPS edit interpretation exam and claim-review simulation.",
+   "reminder": "Remember that office/Profee drug administration selects the initial service by visit reason, whereas hospital facilities use the 7-tier hierarchy and have access to facility-only code 96376. Always report packaged drugs and supplies (SI N) with accurate units so hospital costs inform future APC rates.",
+   "short": "Facility drug administration, NCCI, I/OCE & OPPS/APC",
+   "core": "MAR dissection, 7-tier facility drug admin hierarchy, 1 initial/encounter, time rules, facility-only 96376, hydration & J-code units (rev 0636); hospital outpatient PTP edits & MUEs; I/OCE; OPPS status indicators (J1–K), CY 2027 OPPS/IPO updates & commercial payers",
+   "evidence": "6 MAR infusion timelines + NCCI/I/OCE edit-disposition lab"
+  },
+  {
+   "id": "7",
+   "title": "Integrated Observation, SDS, & Facility Drug Administration Case Coding",
+   "hours": 15,
+   "objectives": [
+    "Complete end-to-end facility reviews of Observation and SDS records integrating operative-report dissection, clock-based observation dissection, and MAR drug-administration dissection.",
+    "Integrate first-listed and additional diagnoses, procedure codes, device C-codes, drug administration/J-codes, units, modifiers, revenue codes, and claim-line checks with quoted proofs.",
+    "Document defensible coding rationale, predict APC/C-APC outcomes, and route out-of-scope issues to UR, CDI, charge capture, or billing teams."
+   ],
+   "days": [
+    {
+     "title": "Observation & MAR end-to-end",
+     "focus": "Complete full multi-day observation records from order through discharge, integrating status/order validation, carve-out hourly math, MAR drug administration (hierarchy, 96376, J-codes), diagnosis sequencing, and C-APC 8011 prediction.",
+     "output": "Two complete end-to-end observation cases with clock/MAR dissection worksheets."
+    },
+    {
+     "title": "SDS & pathology-hold end-to-end",
+     "focus": "Complete full SDS records integrating three-pass op-report dissection, anesthesia/PACU review, pathology-hold resolution, procedure/device C-codes, modifiers, and facility claim-line validation.",
+     "output": "Two complete end-to-end SDS cases with quoted proof worksheets."
+    },
+    {
+     "title": "Combined/linked encounters",
+     "focus": "Code linked encounters: ED-to-observation with active-monitoring carve-out, observation followed by surgery, and surgery followed by observation (separating documented post-op complications with MAR drug admin from standing post-op order traps).",
+     "output": "Two integrated encounter maps with cross-service packaging/edit rationale."
+    },
+    {
+     "title": "Charge, revenue-code, & claim-line validation",
+     "focus": "Audit complete mock UB-04/837I claim drafts for revenue-code alignment (0360/0370/0450/0636/0710/0762/0278), missing device C-codes, packaged SI N lines, unit accuracy, duplicate lines, and department ownership boundaries.",
+     "output": "Completed institutional claim-quality validation checklist."
+    },
+    {
+     "title": "Integrated portfolio defense",
+     "focus": "Defend six mixed Observation/SDS/Drug-Admin case decisions using quoted proofs, CY 2027 official references, and escalation dispositions (optionally reviewed in a weekly live chart discussion).",
+     "output": "Six-case integrated portfolio with quoted proof worksheets and self-audit log."
+    }
+   ],
+   "assessment": "Six-case integrated portfolio (Observation + SDS + MAR Drug Admin) scored for accuracy, quoted-proof completeness, payment-concept accuracy, and proper escalation (suggested 85–90% target).",
+   "reminder": "Every code on the institutional claim must trace back to a quoted sentence from the record ('No quote, no code'). Be prepared to explain both why a line belongs on the facility claim and which team owns any non-coding variance.",
+   "short": "Integrated Observation, SDS & drug admin coding",
+   "core": "End-to-end record review integrating clock/op-report/MAR dissection, diagnosis/procedure sequencing, C-codes, drug admin lines, charge/revenue-code validation & combined encounters",
+   "evidence": "Six-case integrated portfolio with quoted proofs"
+  },
+  {
+   "id": "8",
+   "title": "Documentation, Queries, Compliance, EMR Workflow, & Profee Crossover",
+   "hours": 15,
+   "objectives": [
+    "Identify high-risk facility audit vulnerabilities (missing/late observation orders, padded waiting time, standing post-op orders, missing T modifiers, missing device C-codes, unsupported MAR stop times, and conflicting documentation).",
+    "Formulate AHIMA/ACDIS-compliant, neutral, non-leading provider queries and distinguish coding queries from UR (Two-Midnight/CC44/MOON), medical-necessity, charge-capture, and billing escalations.",
+    "Navigate production EMR and 3M encoder workflows (chart routing, pending/query/reroute queues, audit-tracker logging), conduct a delayed self-audit, and apply Profee Crossover rules to spot mismatches between physician and hospital claims."
+   ],
+   "days": [
+    {
+     "title": "Documentation sufficiency & facility audit risks",
+     "focus": "Audit records for top hospital outpatient compliance risks: observation hours without a valid order or with late/retroactive orders, hours padded with transport wait time, standing post-op observation orders, status T procedures missing modifiers, device-intensive procedures missing C-codes, missing MAR infusion stop times, and incomplete/conflicting op reports.",
+     "output": "Facility audit-risk and documentation-gap worksheet."
+    },
+    {
+     "title": "AHIMA/ACDIS compliant query practice",
+     "focus": "Apply AHIMA/ACDIS and organizational query policies: present objective clinical facts/quotes, offer reasonable clinical options including 'other' and 'unable to determine,' avoid leading wording, and never mention reimbursement or APC impact.",
+     "output": "Four compliant provider queries (including missing obs order/time, ambiguous op findings, and uncertain diagnosis)."
+    },
+    {
+     "title": "Medical necessity, UR boundaries, & Profee crossover",
+     "focus": "Classify coding vs LCD/payer medical necessity vs UR status escalations (Two-Midnight/CC44/MOON). Complete the Profee Crossover module: review how the physician claim for the same stay is billed (99221–99239 observation E/M, global surgical package, Medicare same-group same-date ED/Observation E/M rules) so facility coders recognize cross-claim mismatches without conflating claim scopes.",
+     "output": "Coding-vs-UR-vs-coverage matrix + Profee-vs-Facility cross-claim reconciliation exercise."
+    },
+    {
+     "title": "EMR, 3M encoder navigation, & account routing workflow",
+     "focus": "Practice system navigation in the 3M encoder and account EMR (Epic, Cerner, or Meditech—using test/de-identified accounts only): locating status history, orders, op/anesthesia/PACU notes, MAR, diagnostics, discharge summary, and charge review screens. Verify every code in Index/Tabular beyond encoder autocomplete; practice pending, query, reroute, and complete queue routing; log entries on the account Audit Tracker.",
+     "output": "Live or simulated EMR/encoder return demonstration (open chart, verify status, code, pend/query missing clarification, route, log audit entry)."
+    },
+    {
+     "title": "Compliance audit & delayed self-audit lab",
+     "focus": "Perform a delayed self-audit by re-coding four of your own completed cases from earlier weeks blind, flagging any code lacking a quoted proof as a variance, and logging root causes by error category (first-listed, additional, specificity, status/time, workflow, edits).",
+     "output": "Four-chart delayed self-audit variance log + query/escalation compliance portfolio."
+    }
+   ],
+   "assessment": "Written compliant queries, EMR/encoder return demonstration (pass/fail on navigation, documentation hierarchy, code validation, query compliance, and routing), and 4-chart delayed self-audit log.",
+   "reminder": "Never make independent clinical determinations, alter documentation, or reference payment in a query. Never place real PHI or identifiable EMR screenshots in training logs or worksheets.",
+   "short": "Documentation, queries, EMR workflow & profee crossover",
+   "core": "Facility audit risks; AHIMA/ACDIS compliant queries; medical necessity & UR boundaries; Profee Crossover (physician same-stay claim mismatches); 3M encoder & EMR navigation/routing; delayed self-audit (re-coding 4 own cases)",
+   "evidence": "Written query + EMR return demo + 4-chart delayed self-audit log"
+  },
+  {
+   "id": "9",
+   "title": "Independent Production-Style Simulation & Guided Charting Audits",
+   "hours": 15,
+   "objectives": [
+    "Work mixed Observation, SDS, and drug-administration queues independently under realistic turnaround constraints using approved EMR/encoder workflows and quick-reference tools.",
+    "Complete three structured Guided Charting Audit sessions (3–5 charts per session + 30-minute side-by-side evaluator audit) meeting progressive accuracy gates (85% → 90% → 95%) on the account Audit Tracker.",
+    "Analyze root-cause error trends across five audit categories and execute targeted remediation before entering final competency sign-off."
+   ],
+   "days": [
+    {
+     "title": "Workflow rehearsal & baseline queue simulation",
+     "focus": "Rehearse full production workflow: encounter/scope confirmation, three-pass/clock/MAR dissection, Index/Tabular and NCCI verification, routing, and Audit Tracker setup. Code a baseline mixed sample and establish turnaround benchmarks.",
+     "output": "Completed workflow checklist, baseline queue log, and self-audit notes."
+    },
+    {
+     "title": "Guided charting audit 1 (Target: 85%)",
+     "focus": "Code 3–5 live (access-controlled) or de-identified charts in ~2.5 hours—including at least one ED-to-observation transition and one uncertain-diagnosis chart—focusing on status validation, first-listed diagnosis/primary procedure, and quoted proofs. Follow with a 30-minute side-by-side audit of at least 3 charts.",
+     "output": "Guided Charting Audit 1 scorecard (target: 85%) + error-category log and agreed corrective action."
+    },
+    {
+     "title": "Guided charting audit 2 (Target: 90%)",
+     "focus": "Code 3–5 higher-complexity charts featuring chronic disease linkages, conflicting notes, multi-procedure SDS with modifiers/C-codes, and MAR drug administration while applying Audit 1 corrective actions. Complete 30-minute side-by-side review.",
+     "output": "Guided Charting Audit 2 scorecard (target: 90%) + root-cause trend update."
+    },
+    {
+     "title": "Guided charting audit 3 (Target: 95%)",
+     "focus": "Code 3–5 independent end-to-end mixed charts (status, hours/carve-outs, sequencing, specificity, C-codes, drug admin, compliant queries, and chart routing) tracking turnaround time and quality simultaneously. Complete 30-minute side-by-side review.",
+     "output": "Guided Charting Audit 3 scorecard (target: 95%) + productivity/quality tracker."
+    },
+    {
+     "title": "Focused remediation & repeat audit drills",
+     "focus": "Review cumulative Audit Tracker trends across all five categories (first-listed/primary 30%, additional 20%, specificity 20%, status/hours/scope 15%, workflow/compliance 15%); repeat weak-area drills and re-code targeted unseen variants if any gate fell below target.",
+     "output": "Remediation log with corrected cases and readiness self-reflection."
+    }
+   ],
+   "assessment": "Three educator/evaluator side-by-side Guided Charting Audits targeting 85% (Session 1), 90% (Session 2), and 95% (Session 3), scored on the 5-category Audit Tracker (subject to account approval). Below-target sessions trigger focused remediation and a repeat audit.",
+   "reminder": "A 95% guided charting score alone does not authorize unsupervised production without formal account sign-off. Never trade accuracy, quoted proof discipline, or proper escalation for speed.",
+   "short": "Independent production simulation & guided charting audits",
+   "core": "Workflow rehearsal; three structured guided charting audits (3–5 charts + 30-min side-by-side review) at progressive accuracy gates (85% → 90% → 95%) using the 5-category Audit Tracker; focused error-trend remediation",
+   "evidence": "Guided charting audit scorecards (85% / 90% / 95%) + remediation log"
+  },
+  {
+   "id": "10",
+   "title": "Final Competency Assessment and Transition to Production",
+   "hours": 15,
+   "objectives": [
+    "Demonstrate independent coding mastery across a comprehensive written exam and a proctored 12-case practical (6 Observation + 6 SDS) meeting ≥90% overall, ≥80% in every scored element, and zero critical errors.",
+    "Prove every assigned code on the dissection worksheet with a quoted sentence from the record ('No quote, no code'—unquoted codes score zero) and demonstrate accurate APC/C-APC payment prediction.",
+    "Receive a documented readiness decision (separate Observation and SDS approval), remediation plan if required, and transition schedule into 30 days of 100% post-release QA review."
+   ],
+   "days": [
+    {
+     "title": "Comprehensive written knowledge assessment",
+     "focus": "Complete a comprehensive written exam drawing from all module domains (aligned to the 36-item multi-module knowledge-check bank): facility framework, Profee-vs-Facility shifts, ICD-10-CM Section IV/Chapter 15, Observation status/CC44/MOON/hours/C-APC 8011, SDS rules/modifiers 73/74/52/PT/C-codes, Facility Drug Administration hierarchy/96376, NCCI/I/OCE, and compliant queries.",
+     "output": "Scored comprehensive written examination."
+    },
+    {
+     "title": "Proctored Observation final practical (6 unseen cases)",
+     "focus": "Complete 6 unseen Observation cases under proctored, open-book conditions: 2 ED-to-observation, 1 direct referral (G0379), 1 post-surgery observation, 1 under 8 hours, and 1 multi-day stay with MAR drug administration—spanning cardiac and obstetric triage scenarios with quoted proof worksheets.",
+     "output": "Observation competency scorecard (≥90% target; full credit within 1 hour on time math; zero critical errors)."
+    },
+    {
+     "title": "Proctored SDS final practical (6 unseen cases)",
+     "focus": "Complete 6 unseen multi-specialty SDS cases under proctored, open-book conditions: at least 1 J1 procedure, 2 multi-procedure status T cases, 1 discontinued procedure (73/74), and 1 device-intensive procedure with C-code, across GI, general/urology/GYN, orthopedic, and specialty cases with quoted proof worksheets.",
+     "output": "SDS competency scorecard (≥90% target; zero critical errors)."
+    },
+    {
+     "title": "Integrated audit review & payment-prediction check",
+     "focus": "Complete integrated audit review verifying quoted proofs ('No quote, no code'), element-level minimums (≥80% across ICD-10-CM, CPT/HCPCS, modifiers/units, obs hours, drug admin, and APC/C-APC prediction), and escalation/routing accuracy.",
+     "output": "Verified element-level final competency summary."
+    },
+    {
+     "title": "Sign-off, remediation planning, & 30-day QA transition",
+     "focus": "Review final results with evaluator/account lead; establish separate Observation and SDS readiness sign-offs, define 2-week remediation + unseen retake if <90% or critical error occurred, and initiate 30 days of 100% QA review stepping down to standard audit rates once accuracy holds ≥90%.",
+     "output": "Signed readiness decision, 30-day QA transition plan, and individual development plan."
+    }
+   ],
+   "assessment": "Proctored open-book 12-case Final Competency Check (6 Observation + 6 SDS) + comprehensive written exam + independent evaluator validation. Pass standard: ≥90% weighted overall, ≥80% in every element, quoted proof for every code (unquoted = 0), and zero critical errors. One retake permitted after 2 weeks of targeted remediation on an unseen case set.",
+   "reminder": "Possible outcomes: ready for defined scope (entering 30 days of 100% QA review); ready in one domain only (Observation or SDS approved separately); targeted 2-week remediation with unseen retake; or extended supervised practice. Account sign-off is required before unsupervised production.",
+   "short": "Final competency assessment and transition",
+   "core": "Comprehensive exam (36+ items); proctored 6-case Observation & 6-case SDS practicals ('No quote, no code', ≥90% overall / ≥80% per element, zero critical errors); sign-off & 30-day 100% QA transition plan",
+   "evidence": "Competency scorecard, signed readiness decision & 30-day QA plan"
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "OBS-01",
+   "title": "Chest pain with negative acute cardiac workup",
+   "brief": "A 59-year-old patient presents to the ED with intermittent substernal pressure. The practitioner places the patient in observation for serial cardiac testing. Serial biomarkers and ECGs do not establish acute myocardial infarction. The final assessment documents chest pain and discharge with outpatient follow-up.",
+   "tasks": "Validate the observation order and timeline; identify the final documented diagnosis; apply outpatient uncertain-diagnosis rules; determine whether symptom coding remains appropriate; distinguish test findings from provider-established diagnoses; review whether observation services and hours are supported.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-02",
+   "title": "Chest pain with a revised final diagnosis",
+   "brief": "A patient is placed in observation for chest discomfort. After evaluation, the provider documents a non-cardiac cause (for example, reflux or musculoskeletal pain) and does not diagnose ACS or MI. The patient is discharged after treatment and reassessment.",
+   "tasks": "Compare the presenting symptom with the final diagnosis; select the first-listed diagnosis based on the completed encounter and applicable outpatient rules; do not code ruled-out conditions as established; verify whether additional symptoms or conditions are reportable.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-03",
+   "title": "Known CAD with documented angina",
+   "brief": "A patient with known coronary artery disease and prior coronary intervention presents with exertional chest pressure. The provider documents CAD with angina, evaluates for an acute event, and discharges after observation when no acute MI is established.",
+   "tasks": "Review provider wording for CAD/angina and any causal relationship; verify the appropriate ICD-10-CM combination-code instructions and specificity; distinguish chronic disease from ruled-out acute conditions; review relevant status/history documentation only when reportable.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-04",
+   "title": "Known CAD without documented angina / alternate cause",
+   "brief": "A patient with known CAD and prior stent placement presents with chest discomfort. The provider documents CAD but attributes the current discomfort to another condition and does not diagnose angina or an acute coronary syndrome.",
+   "tasks": "Do not infer angina from CAD history or test results; review the documented relationship and final diagnosis; validate any status/history codes; select the first-listed diagnosis based on the reason for the encounter and services provided.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-05",
+   "title": "Obstetric observation for contractions / possible preterm labor",
+   "brief": "A patient at 31 weeks’ gestation presents with contractions. The obstetric practitioner orders observation and monitoring. The record documents no progressive cervical change and the patient is discharged with precautions; the final assessment does not establish preterm labor.",
+   "tasks": "Apply ICD-10-CM Chapter 15 sequencing; identify the documented reason for maternal evaluation; capture gestational age when required; do not code suspected or ruled-out labor as an established diagnosis; validate observation order and time documentation.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-06",
+   "title": "Obstetric observation for decreased fetal movement",
+   "brief": "A patient at 36 weeks’ gestation reports decreased fetal movement. The patient is observed for fetal monitoring and assessment. The provider documents reassuring testing and discharge, with no additional maternal or fetal diagnosis established.",
+   "tasks": "Identify whether the final diagnosis is a symptom/condition affecting maternal care; review fetal assessment documentation without independently interpreting it; verify gestational age and applicable Chapter 15 instructions; query only when documentation is materially incomplete or conflicting.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-07",
+   "title": "Obstetric observation for elevated blood pressure / preeclampsia evaluation",
+   "brief": "A pregnant patient at 34 weeks is referred for elevated blood pressure and evaluation for a hypertensive disorder of pregnancy. The provider reviews serial readings and laboratory results and documents either a confirmed pregnancy-related hypertensive diagnosis or that preeclampsia is not established.",
+   "tasks": "Use the provider’s final diagnosis; distinguish confirmed hypertensive disease from evaluation for or ruled-out preeclampsia; apply Chapter 15 sequencing and gestational-age instructions; do not infer severity or diagnosis from individual measurements.",
+   "evidence": "observation order/status review, timeline/time calculation, diagnosis rationale, code reference(s), and a query/escalation decision where indicated.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-08",
+   "title": "Direct referral for dehydration with MAR drug administration",
+   "brief": "An 80-year-old patient is referred directly from a PCP office (no ED or clinic visit) for vomiting and diarrhea. Observation care begins under a valid order; the MAR documents normal saline 1,000 mL hydration over 4+ hours and two 4 mg IV pushes of ondansetron spaced 7 hours apart. Final diagnosis: dehydration due to viral gastroenteritis.",
+   "tasks": "Validate direct-referral status (G0379 x 1) and observation hours (G0378); dissect the MAR using the 7-tier facility hierarchy (push ranks above hydration as initial 96374; hydration secondary 96361; repeat same-drug push >30 min later as facility-only 96376); convert J-code drug units (J2405, J7030); sequence dehydration and viral gastroenteritis; verify C-APC 8011 criteria.",
+   "evidence": "observation order/clock dissection, MAR hierarchy worksheet, G0378/G0379 & drug-admin codes with J-code math, diagnosis rationale, and C-APC 8011 check.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-09",
+   "title": "Condition Code 44 conversion and MOON compliance",
+   "brief": "A patient is admitted inpatient at 22:00. The next morning at 09:00, Utilization Review determines inpatient criteria are not met; the attending concurs and enters an outpatient observation order at 09:40 while the patient remains in the hospital. Observation continues beyond 24 hours before discharge.",
+   "tasks": "Verify Condition Code 44 criteria (UR review before discharge, attending concurrence, patient still hospitalized); start observation hours only at the new outpatient order/care start (09:40, never 22:00); verify whether MOON delivery (within 36 hours for stays >24 hours) was required; identify UR escalation boundaries.",
+   "evidence": "status-change timeline, Condition Code 44 & MOON compliance checklist, start-time proof quote, and TOB 13X billing note.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-10",
+   "title": "Observation after surgery: documented complication vs. standing-order trap",
+   "brief": "Variant A: Following laparoscopic cholecystectomy and normal 2-hour PACU recovery, a patient develops documented intractable postoperative vomiting; the surgeon writes a separate observation order and IV antiemetic is given. Variant B: An uncomplicated cholecystectomy patient is kept overnight under a routine standing post-op observation order with no documented complication.",
+   "tasks": "Apply the Recovery vs. Observation After Surgery decision tree; distinguish Variant A (billable G0378 starting after normal recovery ends, packaged into J1 C-APC, sequenced with reason for surgery first then documented post-op complication + MAR push) from Variant B (standing order not covered—flag G0378 for review and do not code a complication).",
+   "evidence": "combined op-note/PACU/observation dissection, standing-order escalation flag, J1 packaging explanation, and diagnosis sequencing rationale.",
+   "week": "2"
+  },
+  {
+   "id": "OBS-11",
+   "title": "Chronic disease linkages, injury phase-of-care, and adverse drug events",
+   "brief": "Three short observation vignettes: (A) acute-on-chronic diastolic heart failure with hypertension; (B) concussion without LOC after tripping on a rug in the home kitchen; (C) hypotension documented as an adverse effect of lisinopril taken as prescribed.",
+   "tasks": "Apply ICD-10-CM presumed linkage (hypertension with heart failure I11.0 + heart failure type/acuity), injury 7th character by phase of care (A for active treatment + external cause/place per policy), and adverse-effect sequencing (manifestation first, then T-code with 5th/6th character 5, corroborated with provider documentation and MAR).",
+   "evidence": "quoted provider-assessment proofs, sequenced diagnosis codes, and linkage/7th-character/adverse-effect rationales.",
+   "week": "2"
+  },
+  {
+   "id": "SDS-01",
+   "title": "Colonoscopy: screening converted to therapeutic",
+   "brief": "A patient presents for a screening colonoscopy. During the procedure, the physician identifies a polyp and removes it using a documented technique; the report describes the location and number of lesions.",
+   "tasks": "Distinguish screening indication from diagnostic/therapeutic work actually performed; abstract removal technique, lesion number/site, and any biopsy; verify current code-family instructions and NCCI rules for diagnostic endoscopy components; do not assign diagnoses from pathology not yet documented as a provider diagnosis.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "3"
+  },
+  {
+   "id": "SDS-02",
+   "title": "EGD with biopsy and dilation",
+   "brief": "A patient with dysphagia undergoes EGD. The report documents examination of the upper GI tract, biopsy of a documented site, and dilation of a narrowing using a specified technique.",
+   "tasks": "Identify the indication, anatomical site, biopsy and dilation methods, and services actually performed; determine how diagnostic steps relate to therapeutic work; verify the correct code family and current bundling/edit rules.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "3"
+  },
+  {
+   "id": "SDS-03",
+   "title": "Flexible bronchoscopy with lavage and biopsy",
+   "brief": "A patient with a pulmonary lesion undergoes flexible bronchoscopy. The physician documents airway inspection, bronchoalveolar lavage, and transbronchial biopsy from a specified lung region; the record may also describe brushing or imaging guidance.",
+   "tasks": "Abstract bronchoscope type, target site/lobe, sampling method, laterality where applicable, and each service performed; distinguish integral components from separately reportable work under current CPT/NCCI rules; verify whether a separate imaging or guidance service is supported.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "3"
+  },
+  {
+   "id": "SDS-04",
+   "title": "Arthrodesis",
+   "brief": "A patient undergoes a planned foot/ankle arthrodesis for a documented painful degenerative condition. The operative report identifies the joint(s) fused, approach, preparation of joint surfaces, bone graft source, fixation, and any additional procedure.",
+   "tasks": "Identify the exact joint or level, number of joints/levels, approach, laterality, graft source, fixation, and actual procedures completed; distinguish arthrodesis from other reconstructive work; review whether graft harvest or adjunct services are separately reportable under current rules.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "5"
+  },
+  {
+   "id": "SDS-05",
+   "title": "Primary joint arthroplasty",
+   "brief": "A patient undergoes a primary total knee arthroplasty for documented end-stage degenerative disease. The report identifies laterality, components implanted, fixation method, and any additional procedure performed during the same session.",
+   "tasks": "Verify the joint, laterality, primary vs revision status, and actual extent of replacement; review implant documentation and charge-capture boundaries; do not infer code selection solely from the implant invoice or preference card.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "5"
+  },
+  {
+   "id": "SDS-06",
+   "title": "Mastectomy with sentinel lymph node procedure",
+   "brief": "A patient undergoes unilateral mastectomy for a documented breast malignancy. The operative report describes the extent of breast removal and a sentinel lymph node procedure; reconstruction may or may not be performed.",
+   "tasks": "Distinguish the documented mastectomy extent; identify laterality and lymph node work; determine whether reconstruction or other services were actually performed; verify code-family instructions, bundling, and payer/facility rules.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-07",
+   "title": "Open hysterectomy",
+   "brief": "A patient undergoes an open abdominal hysterectomy for a documented benign gynecologic condition. The report states whether the cervix is removed and whether fallopian tubes or ovaries are also removed or preserved.",
+   "tasks": "Identify open route, total vs supracervical extent, uterine/cervical structures removed, adnexal procedures, and actual additional work; distinguish planned from performed procedures; verify current code descriptors and any applicable rules.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-08",
+   "title": "Laparoscopic hysterectomy with possible conversion",
+   "brief": "A patient undergoes a planned laparoscopic hysterectomy. The report documents the actual route, whether the cervix and adnexa are removed, and whether the procedure is completed laparoscopically or converted to an open approach.",
+   "tasks": "Code the actual completed approach and extent, not the scheduled procedure; identify conversion documentation and the reason; verify how the applicable code family distinguishes laparoscopic/robotic/open routes and review payer-specific reporting rules.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-09",
+   "title": "Laparoscopic appendectomy with conversion variant",
+   "brief": "A patient undergoes appendectomy for a documented acute appendiceal condition. The surgeon begins laparoscopically; in a variant case, dense adhesions require conversion to an open approach. The operative report describes the final procedure performed.",
+   "tasks": "Identify the final approach and whether conversion occurred; code only procedures supported by the operative report; distinguish preoperative differential diagnoses from final outpatient diagnoses; review documentation of additional procedures and complications.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-10",
+   "title": "Laparoscopic cholecystectomy",
+   "brief": "A patient undergoes laparoscopic cholecystectomy for symptomatic gallbladder disease. The report documents gallbladder removal and may include an intraoperative cholangiogram or conversion to open surgery in a variant.",
+   "tasks": "Verify approach, conversion, and additional documented services such as cholangiography; determine whether any additional service is separately reportable under current code instructions and NCCI policy; do not assume every imaging step is separately coded.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-11",
+   "title": "Cystoscopy and lithotripsy",
+   "brief": "A patient undergoes endoscopic treatment of urinary calculi. The case record specifies whether the stone is in the bladder or ureter and documents cystoscopy, ureteroscopy when applicable, the fragmentation method, extraction, and any ureteral stent placement.",
+   "tasks": "Identify stone location, endoscopic route, fragmentation method, extraction, stent placement, and laterality; distinguish bladder litholapaxy from ureteroscopic stone treatment; code only services documented and verify code-family and edit instructions.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-12",
+   "title": "Hernia repair with mesh",
+   "brief": "A patient undergoes repair of an inguinal or ventral/incisional hernia. The record identifies the site, laterality, initial or recurrent status, reducible/incarcerated/strangulated description, open or laparoscopic approach, and mesh use.",
+   "tasks": "Abstract hernia site/type, laterality, initial vs recurrent, clinical status as documented, approach, and any additional repairs; understand whether mesh is integral or separately reportable in the applicable code family and setting.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-13",
+   "title": "Cataract surgery with intraocular lens",
+   "brief": "A patient undergoes cataract extraction with intraocular lens implantation in one eye. The operative record documents the eye, technique, lens implantation, and any unusual circumstance or additional procedure.",
+   "tasks": "Verify eye laterality and actual extraction/implantation technique; distinguish routine components from separately reportable services; review relevant facility supply/implant charge processes without substituting charge records for operative documentation.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-14",
+   "title": "Arthroscopic meniscectomy",
+   "brief": "A patient undergoes knee arthroscopy for a meniscal tear. The operative report documents partial medial or lateral meniscectomy, the compartment treated, laterality, and any chondroplasty or other work.",
+   "tasks": "Identify medial/lateral meniscus, compartment, laterality, partial vs other documented removal, and additional work; recognize diagnostic arthroscopy as integral when applicable; verify separate reporting using current NCCI edits and payer rules.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "5"
+  },
+  {
+   "id": "SDS-15",
+   "title": "ACL reconstruction",
+   "brief": "A patient undergoes arthroscopic ACL reconstruction using a documented autograft or allograft. The report identifies graft source, fixation, laterality, and whether meniscal repair or another additional procedure is performed.",
+   "tasks": "Distinguish reconstruction from repair; identify graft type/source, laterality, fixation, and associated procedures; review graft harvest and other work for inclusion/separate-reporting rules; verify all coding against the complete operative report and current edit files.",
+   "evidence": "operative-report abstraction, diagnosis selection, CPT/HCPCS code-family research, NCCI/payer edit review, claim-line mapping, and rationale log.",
+   "week": "5"
+  },
+  {
+   "id": "SDS-16",
+   "title": "Subcutaneous lipoma and multiple skin lesion excisions (pathology hold)",
+   "brief": "A patient undergoes excision of a 3.2 cm subcutaneous lipoma of the upper back (closed in layers), a 1.1 cm suspicious pigmented lesion of the left forearm (excised diameter including margins), and a 0.8 cm seborrheic keratosis of the right thigh. All three specimens go to pathology.",
+   "tasks": "Code each lesion separately (never add lesion sizes together); distinguish Musculoskeletal soft-tissue tumor excision (layered closure included) from Integumentary skin lesion excision; apply pathology-hold policy until final pathology determines benign vs malignant series (and D49.2 fallback rules if forced); omit physician modifier 51.",
+   "evidence": "three-pass op-report dissection, pathology-hold disposition, CPT/ICD-10-CM code mapping, facility NCCI check, and quoted proofs.",
+   "week": "4"
+  },
+  {
+   "id": "SDS-17",
+   "title": "Cancelled outpatient surgery (Modifier 73 vs. Modifier 74)",
+   "brief": "Variant A: A patient scheduled for laparoscopic cholecystectomy enters the OR after prep; new atrial fibrillation with RVR occurs before any anesthesia is given, and the case is cancelled. Variant B: A colonoscopy is terminated after moderate sedation is administered due to poor prep/instability.",
+   "tasks": "Check the anesthesia record for anesthesia start time (recognizing moderate sedation counts as anesthesia); assign facility-only Modifier 73 (Variant A—50% payment) versus Modifier 74 (Variant B—100% payment), never Profee Modifier 53; sequence planned procedure reason, cancelling condition, and Z53.- contraindication code.",
+   "evidence": "anesthesia-record proof quote, 73 vs 74 decision rationale, diagnosis sequencing, and facility claim-line mapping.",
+   "week": "3"
+  },
+  {
+   "id": "SDS-18",
+   "title": "ENT/sinus endoscopy and tonsillectomy/adenoidectomy",
+   "brief": "Case A: Bilateral endoscopic maxillary antrostomy and ethmoidectomy for chronic pansinusitis. Case B: Tonsillectomy and adenoidectomy with documented patient age and chronic tonsillar hypertrophy.",
+   "tasks": "Apply age-based tonsil/adenoid coding rules, verify sinus endoscopy code families and hospital outpatient NCCI PTP pairs, and apply bilateral indicator rules (Modifier 50 vs RT/LT per code indicator and payer policy).",
+   "evidence": "op-report dissection, bilateral-indicator check, hospital NCCI edit disposition, and quoted proofs.",
+   "week": "3"
+  },
+  {
+   "id": "SDS-19",
+   "title": "Implantable vascular access port placement (device-intensive C-code)",
+   "brief": "A patient with active malignancy undergoes placement of a tunneled centrally inserted venous access port under fluoroscopic/ultrasound guidance in the hospital outpatient surgical suite.",
+   "tasks": "Abstract access site, tunneling, port/reservoir placement, and imaging guidance bundling; verify device-intensive procedure status and assign the required HCPCS device C-code (e.g., C1788) under revenue code 0278 to prevent claim rejection.",
+   "evidence": "op-report dissection, device C-code & rev 0278 verification, imaging-bundling rationale, and claim-line map.",
+   "week": "5"
+  },
+  {
+   "id": "SDS-20",
+   "title": "Carpal tunnel release and spinal epidural/facet pain injection",
+   "brief": "Case A: Right open carpal tunnel release via palmar incision under direct vision (contrast with endoscopic release). Case B: Bilateral L4–L5 and L5–S1 facet joint injections under fluoroscopic guidance.",
+   "tasks": "Apply the hand specialty trap (open vs endoscopic carpal tunnel requires scope documentation for endoscopic code); count exact spinal levels and laterality for epidural/facet injections; verify bundled imaging guidance; verify device C-code rules if a spinal cord stimulator trial is performed.",
+   "evidence": "op-report dissection, approach/level/laterality proof quotes, imaging-inclusion check, and facility claim-line mapping.",
+   "week": "5"
+  }
+ ],
+ "weights": [
+  {
+   "component": "Weekly quizzes & knowledge checks (36+ item bank)",
+   "weight": "10%",
+   "evidence": "Module knowledge checks (80% gate), Day 3 foundation check, and codebook/NCCI navigation."
+  },
+  {
+   "component": "Weekly dissection worksheets & case assignments",
+   "weight": "15%",
+   "evidence": "Three-pass op-report, clock-based obs, and MAR dissection logs ('No quote, no code')."
+  },
+  {
+   "component": "Observation practical & time math gate",
+   "weight": "15%",
+   "evidence": "10-item hourly unit/carve-out test, 30-item CFU, and multi-case Observation competency gate."
+  },
+  {
+   "component": "SDS & Facility Drug Administration practicals",
+   "weight": "20%",
+   "evidence": "Multi-specialty op-report abstraction, modifiers/C-codes, and 6-timeline MAR drug-admin practical."
+  },
+  {
+   "component": "Compliance, EMR workflow & Guided Charting audits",
+   "weight": "15%",
+   "evidence": "AHIMA/ACDIS queries, EMR return demo, delayed self-audit, and progressive 85%/90%/95% guided audits."
+  },
+  {
+   "component": "Final proctored integrated assessment (12 cases)",
+   "weight": "25%",
+   "evidence": "Written exam + 6 SDS & 6 Observation unseen cases (25% dx, 25% proc, 15% mod/units, 20% obs hrs, 10% drug admin, 5% APC prediction; ≥90% overall, ≥80%/element)."
+  }
+ ],
+ "criticalErrors": [
+  "Coding an unperformed or unsupported procedure, or selecting a procedure that conflicts with the operative report.",
+  "Misrepresenting patient status or observation time without supporting order and documentation.",
+  "Selecting or sequencing a diagnosis contrary to outpatient rules or unsupported by the record.",
+  "Using a modifier to bypass an NCCI edit without meeting the applicable criteria and documentation requirements.",
+  "Failing to escalate a material conflict, missing order, or documentation gap under the organization’s policy.",
+  "Billing routine post-operative recovery or a non-covered standing post-op observation order as billable observation (G0378).",
+  "Appending facility Modifier 74 when no anesthesia (local, regional, sedation, or general) was administered and the procedure was not started.",
+  "Assigning any code without supporting quoted proof from the record ('No quote, no code'—unquoted codes score zero on graded dissection worksheets and the final competency check)."
+ ]
+}

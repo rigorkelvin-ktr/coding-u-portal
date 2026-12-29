@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
-import { DEFAULT_PROGRAM, findItem, getProgram } from "@/lib/content";
+import { DEFAULT_PROGRAM, findItem, getProgram, passMark } from "@/lib/content";
 import { gradeCase, gradeCheck, type CaseLine } from "@/lib/grading";
 import { loadProgress, moduleStates, triesLeft } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
@@ -40,7 +40,7 @@ export async function submitCase(itemId: string, lines: CaseLine[], worksheet: R
   const item = getProgram(P).cases.find((c) => c.id === itemId);
   if (!item) throw new Error("Unknown case");
   const result = gradeCase(item, lines.slice(0, 30));
-  const passed = result.pct >= found.module.passMark;
+  const passed = result.pct >= passMark(found);
   await supabaseAdmin().from("attempts").insert({
     user_id: me.id, program_id: P, item_id: itemId, score_pct: result.pct, passed,
     answers: { lines, worksheet }, result,
@@ -55,7 +55,7 @@ export async function submitCheck(itemId: string, answers: number[]) {
   const item = getProgram(P).checks.find((c) => c.id === itemId);
   if (!item) throw new Error("Unknown check");
   const result = gradeCheck(item, answers);
-  const passed = result.pct >= found.module.passMark;
+  const passed = result.pct >= passMark(found);
   await supabaseAdmin().from("attempts").insert({
     user_id: me.id, program_id: P, item_id: itemId, score_pct: result.pct, passed, answers: { answers }, result,
   });
