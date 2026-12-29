@@ -3,6 +3,7 @@ import { Inter, Zilla_Slab } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 import Logo from "@/components/Logo";
+import NavLink from "@/components/NavLink";
 import { supabaseServer } from "@/lib/supabase-server";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -27,9 +28,10 @@ async function Nav() {
   const role = p?.role ?? "learner";
   return (
     <nav>
-      {role === "learner" && (<><Link href="/">Dashboard</Link><Link href="/path">Study path</Link></>)}
-      {role !== "learner" && (<><Link href="/path">Learner view</Link><Link href="/instructor">Cohort</Link></>)}
-      {role === "admin" && <Link href="/admin">Admin</Link>}
+      <NavLink href="/dashboard">Dashboard</NavLink>
+      <NavLink href="/path">Study path</NavLink>
+      {role !== "learner" && <NavLink href="/instructor">Cohort</NavLink>}
+      {role === "admin" && <NavLink href="/admin">Admin</NavLink>}
       <form action="/auth/signout" method="post"><button type="submit">Sign out</button></form>
     </nav>
   );
