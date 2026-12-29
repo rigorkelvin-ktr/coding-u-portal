@@ -45,7 +45,7 @@ export default function Landing() {
         ))}
       </section>
 
-      <section className="band sky">
+      <section className="band mint">
         <h2>See exactly what you will study</h2>
         <Link className="btn cta" href={`/courses/${first.publicPage.slug}#content`}>Open the course outline</Link>
       </section>

@@ -1,3 +1,5 @@
+import { LogoMark } from "@/components/Logo";
+
 /** Course artwork: an annotated chart beside the course title. The chart text is fictional. */
 export default function CourseBanner({ title, as: Tag = "p" }: { title: string; as?: "h1" | "p" }) {
   return (
@@ -10,7 +12,7 @@ export default function CourseBanner({ title, as: Tag = "p" }: { title: string; 
         <p>Pathology: <mark>tubular adenoma, sigmoid colon.</mark> <i>D12.5</i></p>
       </div>
       <div className="disc">
-        <span>Coding U</span>
+        <LogoMark className="mark" />
         <Tag className="disc-title">{title}</Tag>
         <span>Online course</span>
       </div>
