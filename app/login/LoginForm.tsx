@@ -28,7 +28,7 @@ export default function LoginForm() {
     const { error } = await supabaseBrowser().auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" });
     setBusy(false);
     if (error) setMsg("That code didn’t work. Check it, or request a new one.");
-    else router.replace("/");
+    else window.location.assign("/"); // full load so the server sees the new session
   }
 
   if (stage === "sent")
