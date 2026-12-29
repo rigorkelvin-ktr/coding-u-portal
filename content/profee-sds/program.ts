@@ -6,6 +6,21 @@ export const program: Program = {
   summary:
     "A guided 9-week path through hospital outpatient same-day surgery and observation coding, ending in a 12-case competency check.",
   maxTries: 2,
+  publicPage: {
+    slug: "medical-coding-sds-observation",
+    headline: "Same-Day Surgery and Observation Coding",
+    objectives: [
+      "Read an operative report the way a facility coder does, and prove every code with a sentence from the record.",
+      "Code same-day surgery and observation encounters for the hospital outpatient claim.",
+      "Finish with a 12-case competency check, passed at 90% overall.",
+    ],
+    audience: [
+      { who: "Profee coders", why: "moving from physician billing to the hospital outpatient side." },
+      { who: "Working coders", why: "who want steady practice on surgery and observation charts." },
+      { who: "Coding teams", why: "that need every coder trained and checked the same way." },
+    ],
+    fee: null,
+  },
   modules: [
     {
       id: "0", title: "Dissecting operative reports and charts", weeks: "Week 1", hours: 6,

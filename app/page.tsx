@@ -2,11 +2,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getProgram } from "@/lib/content";
 import { loadProgress, moduleStates, nextStep, percentDone } from "@/lib/progress";
-import { requireUser } from "@/lib/session";
+import Landing from "@/components/Landing";
+import { currentUser } from "@/lib/session";
 import { supabaseServer } from "@/lib/supabase-server";
 
 export default async function Dashboard() {
-  const me = await requireUser();
+  const me = await currentUser();
+  if (!me) return <Landing />;
   if (me.role === "admin") redirect("/admin");
   if (me.role === "instructor") redirect("/instructor");
   const { program } = getProgram();

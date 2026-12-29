@@ -8,14 +8,20 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const grotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-grotesk" });
 
 export const metadata: Metadata = {
-  title: "Coding U",
-  description: "Invite-only learning portal for medical coding programs.",
+  title: { default: "Coding U", template: "%s | Coding U" },
+  description: "Online medical coding training built around real chart work.",
 };
 
 async function Nav() {
   const supabase = await supabaseServer();
   const { data } = await supabase.auth.getUser();
-  if (!data.user) return null;
+  if (!data.user)
+    return (
+      <nav>
+        <Link href="/courses">Courses</Link>
+        <Link href="/login">Log in</Link>
+      </nav>
+    );
   const { data: p } = await supabase.from("profiles").select("role").eq("id", data.user.id).single();
   const role = p?.role ?? "learner";
   return (
@@ -34,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="bar"><div className="in"><Link className="brand" href="/">Coding U</Link><Nav /></div></header>
         <main>{children}</main>
+        <footer className="foot"><div className="in"><strong>Coding U</strong><span>Medical coding training</span><Link href="/courses">Courses</Link><Link href="/login">Log in</Link></div></footer>
       </body>
     </html>
   );

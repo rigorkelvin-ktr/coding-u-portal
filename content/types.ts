@@ -16,8 +16,18 @@ export type Module = {
   items: Item[]; // empty = not loaded yet
 };
 
+/** Copy for the public course page at /courses/<slug>. */
+export type PublicPage = {
+  slug: string;
+  headline: string;
+  objectives: string[];
+  audience: { who: string; why: string }[];
+  fee: string | null; // null = not announced yet
+};
+
 export type Program = {
   id: string;
+  publicPage: PublicPage;
   title: string;
   summary: string;
   modules: Module[];

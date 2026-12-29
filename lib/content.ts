@@ -21,6 +21,10 @@ export function allPrograms() {
   return Object.values(PROGRAMS);
 }
 
+export function programBySlug(slug: string): Program | null {
+  return allPrograms().find((p) => p.program.publicPage.slug === slug)?.program ?? null;
+}
+
 export function lessonHtml(programId: string, lessonId: string): string | null {
   return getProgram(programId).lessons[lessonId] ?? null;
 }
