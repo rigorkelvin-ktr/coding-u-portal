@@ -87,3 +87,9 @@ main{max-width:1240px;margin:auto;padding:28px 20px 80px}
 .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--zone);color:var(--blueink);font-weight:700;font-size:14px}.dot.done{background:var(--teal);color:#0f2a26}
 .foot{background:#14235e;color:#fff}.foot .in{max-width:1240px;margin:auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:8px 24px}.foot span{margin-right:auto}.foot a{color:#fff}
 @media(max-width:480px){.brand{font-size:24px;gap:8px}.brand .mark{height:40px}.bar nav a,.bar nav button{padding:8px 6px}}
+/* Course content protection (components/Protected.tsx) */
+.protected{-webkit-user-select:none;user-select:none}
+.protected .record,.protected input,.protected textarea{-webkit-user-select:text;user-select:text}
+.watermark{position:fixed;inset:0;pointer-events:none;z-index:50}
+.noprint-note{display:none}
+@media print{.protected,.watermark{display:none!important}.noprint-note{display:block}}

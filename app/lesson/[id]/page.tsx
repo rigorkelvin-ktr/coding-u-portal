@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import Protected from "@/components/Protected";
 import { findItem, getProgram, lessonHtml } from "@/lib/content";
 import { loadProgress, moduleStates } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
 import { supabaseServer } from "@/lib/supabase-server";
+import { watermarkLabel } from "@/lib/watermark";
 import MarkDone from "./MarkDone";
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
@@ -17,6 +19,7 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   if (moduleStates(program, p).get(found.module.id) === "locked") redirect(`/module/${found.module.id}`);
   const next = found.module.items[found.module.items.findIndex((i) => i.id === id) + 1];
   return (
+    <Protected label={watermarkLabel(me.email)}>
     <article className="lesson">
       <p><Link href={`/module/${found.module.id}`}>Module {found.module.id}</Link></p>
       <h1>{found.module.title}</h1>
@@ -28,5 +31,6 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
         {next && <Link className="btn ghost" href={`/${next.type}/${next.id}`}>Next: {next.title}</Link>}
       </div>
     </article>
+    </Protected>
   );
 }
