@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import Protected from "@/components/Protected";
 import { findItem, getProgram } from "@/lib/content";
 import type { CaseResult } from "@/lib/grading";
 import { loadProgress, moduleStates, triesLeft } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
 import { supabaseServer } from "@/lib/supabase-server";
+import { watermarkLabel } from "@/lib/watermark";
 import CasePlayer from "./CasePlayer";
 
 export default async function CasePage({ params }: { params: Promise<{ id: string }> }) {
@@ -21,7 +23,7 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
   const last = p.latest.get(id);
   const allowed = program.maxTries + (p.retakes.get(id) ?? 0);
   return (
-    <>
+    <Protected label={watermarkLabel(me.email)}>
       <p><Link href={`/module/${found.module.id}`}>Module {found.module.id}</Link></p>
       <h1>{c.title}</h1>
       <p className="mute">
@@ -35,7 +37,7 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
         last={last ? { ...(last.result as CaseResult), passed: last.passed } : null}
         canSubmit={triesLeft(program, p, id) > 0}
       />
-    </>
+    </Protected>
   );
 }
 
