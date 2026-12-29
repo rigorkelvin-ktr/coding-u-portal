@@ -28,7 +28,7 @@ export async function loadProgress(db: SupabaseClient, userId: string, programId
 }
 
 export const itemDone = (p: Progress, item: Item) =>
-  item.type === "lesson" ? p.lessons.has(item.id) : !!p.latest.get(item.id)?.passed;
+  item.type === "lesson" ? p.lessons.has(item.id) : item.practice ? p.latest.has(item.id) : !!p.latest.get(item.id)?.passed;
 
 export const moduleDone = (p: Progress, m: Module) => m.items.length > 0 && m.items.every((i) => itemDone(p, i));
 
@@ -47,6 +47,7 @@ export function moduleStates(program: Program, p: Progress): Map<string, ModuleS
 }
 
 export function triesLeft(program: Program, p: Progress, itemId: string) {
+  if (program.modules.some((m) => m.items.some((i) => i.id === itemId && i.practice))) return Infinity;
   return program.maxTries + (p.retakes.get(itemId) ?? 0) - (p.tries.get(itemId) ?? 0);
 }
 
@@ -56,7 +57,7 @@ export function nextStep(program: Program, p: Progress): { href: string; label: 
     if (states.get(m.id) !== "open") continue;
     const item = m.items.find((i) => !itemDone(p, i));
     if (item) return { href: `/${item.type}/${item.id}`, label: item.title };
-    return { href: `/module/${m.id}`, label: `Module ${m.id}: ${m.title}` };
+    return { href: `/module/${m.id}`, label: `${m.weeks}: ${m.title}` };
   }
   return null;
 }

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { findItem, getProgram } from "@/lib/content";
 import type { CaseResult } from "@/lib/grading";
@@ -22,10 +21,11 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
   const allowed = program.maxTries + (p.retakes.get(id) ?? 0);
   return (
     <>
-      <p><Link href={`/module/${found.module.id}`}>Module {found.module.id}</Link></p>
       <h1>{c.title}</h1>
       <p className="mute">
-        Level {c.level} · Pass when every code matches the key and every code has a quoted proof · {Math.max(0, triesLeft(program, p, id))} of {allowed} tries left, latest score counts
+        {found.item.practice
+          ? "Practice record · Done once you submit it · Try as many times as you like, and the latest score counts"
+          : `Level ${c.level} · Pass when every code matches the key and every code has a quoted proof · ${Math.max(0, triesLeft(program, p, id))} of ${allowed} tries left, latest score counts`}
       </p>
       {/* Only the record goes to the browser; the answer key stays on the server until a try is graded. */}
       <CasePlayer
@@ -34,9 +34,18 @@ export default async function CasePage({ params }: { params: Promise<{ id: strin
         draft={(draft?.data as Draft | undefined) ?? null}
         last={last ? { ...(last.result as CaseResult), passed: last.passed } : null}
         canSubmit={triesLeft(program, p, id) > 0}
+        units={!!c.units}
+        ordered={c.key.some((k) => k.kind === "dx")}
+        practice={!!found.item.practice}
       />
+      {last && c.notes && (
+        <details className="lesson keynotes">
+          <summary>Read the full answer key</summary>
+          <div dangerouslySetInnerHTML={{ __html: c.notes }} />
+        </details>
+      )}
     </>
   );
 }
 
-type Draft = { lines?: { code: string; proof: string }[]; ws?: Record<string, string> };
+type Draft = { lines?: { code: string; proof: string; units?: string }[]; ws?: Record<string, string> };

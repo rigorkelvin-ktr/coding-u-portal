@@ -24,7 +24,7 @@ export default async function AdminPage() {
           <table><tbody>
             {allPrograms().map(({ program, cases, checks }) => (
               <tr key={program.id}>
-                <td><strong>{program.title}</strong><br /><span className="small mute">{program.modules.length} modules · {program.modules.filter((m) => m.items.length).length} loaded · {cases.length} cases · {checks.reduce((n, c) => n + c.questions.length, 0)} check questions</span></td>
+                <td><strong>{program.title}</strong><br /><span className="small mute">{program.modules.length} weeks · {program.modules.filter((m) => m.items.length).length} loaded · {cases.length} cases · {checks.reduce((n, c) => n + c.questions.length, 0)} check questions</span></td>
               </tr>
             ))}
           </tbody></table>

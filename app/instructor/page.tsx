@@ -22,9 +22,9 @@ export default async function InstructorPage() {
     const tries = new Map<string, number>();
     mine.forEach((a) => { latest.set(a.item_id, a); tries.set(a.item_id, (tries.get(a.item_id) ?? 0) + 1); });
     const extra = (id: string) => (retakes ?? []).filter((r) => r.user_id === l.id && r.item_id === id).length;
-    const stuck = graded.filter(({ i }) => !latest.get(i.id)?.passed && (tries.get(i.id) ?? 0) >= program.maxTries + extra(i.id));
+    const stuck = graded.filter(({ i }) => !i.practice && !latest.get(i.id)?.passed && (tries.get(i.id) ?? 0) >= program.maxTries + extra(i.id));
     const times = [...mine.map((a) => a.created_at), ...(lessons ?? []).filter((x) => x.user_id === l.id).map((x) => x.completed_at)].sort();
-    const below = graded.some(({ i }) => latest.has(i.id) && !latest.get(i.id)!.passed);
+    const below = graded.some(({ i }) => !i.practice && latest.has(i.id) && !latest.get(i.id)!.passed);
     return { l, latest, stuck, lastActive: times.at(-1), below };
   });
   return (
@@ -41,7 +41,7 @@ export default async function InstructorPage() {
       ) : (
         <div className="scroll">
           <table>
-            <thead><tr><th>Learner</th>{graded.map(({ m, i }) => <th key={i.id}>M{m.id} · {i.title.split(":")[0]}</th>)}<th>Last active</th><th>Action</th></tr></thead>
+            <thead><tr><th>Learner</th>{graded.map(({ m, i }) => <th key={i.id}>{m.weeks} · {i.title.split(":")[0]}</th>)}<th>Last active</th><th>Action</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.l.id}>
