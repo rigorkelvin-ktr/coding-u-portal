@@ -1,4 +1,4 @@
-export type ItemType = "lesson" | "case" | "check";
+export type ItemType = "lesson" | "case" | "check" | "set";
 
 export type Item = {
   id: string; // unique within the program, e.g. "lesson-0", "case-1", "check-1"
@@ -6,6 +6,8 @@ export type Item = {
   title: string;
   video?: string; // https link: YouTube, or a video file
   passMark?: number; // overrides the module's pass mark
+  day?: number; // groups the week's list by day
+  practice?: boolean; // counts as done once submitted; any number of tries
 };
 
 export type Syllabus = {
@@ -46,8 +48,27 @@ export type Program = {
   grading?: { weights: { component: string; weight: string; evidence: string }[]; criticalErrors: string[] };
 };
 
-export type CaseKeyLine = { code: string; display: string; rationale: string };
-export type CaseItem = { id: string; title: string; level: number; record: string[]; key: CaseKeyLine[] };
+export type CaseKeyLine = {
+  code: string;
+  display: string;
+  rationale: string;
+  kind?: "dx" | "proc"; // set on every line, the first diagnosis must also be entered first
+  units?: number; // the units entered must match
+};
+export type CaseItem = {
+  id: string;
+  title: string;
+  level: number;
+  record: string[]; // "## " starts a heading and "- " a list line
+  key: CaseKeyLine[];
+  units?: boolean; // ask for units on each code
+  optional?: string[]; // codes that cost nothing when added, such as external cause codes
+  notes?: string; // HTML shown with the key after a try
+};
 
 export type CheckQuestion = { q: string; options: string[]; answer: number; rationale: string };
-export type CheckItem = { id: string; title: string; questions: CheckQuestion[] };
+export type CheckItem = { id: string; title: string; questions: CheckQuestion[]; notes?: string };
+
+/** Short cases graded together: diagnosis codes in order, a quote and the rule for each. */
+export type SetCase = { text: string; codes: string[]; firstAlt?: string[]; rule: string; why: string };
+export type SetItem = { id: string; title: string; cases: SetCase[]; notes?: string };

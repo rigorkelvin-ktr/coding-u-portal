@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import { getProgram } from "@/lib/content";
 import { itemDone, loadProgress, moduleStates } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
@@ -29,13 +30,16 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           {m.items.map((it, i) => {
             const a = p.latest.get(it.id);
             const done = itemDone(p, it);
-            const label = it.type === "lesson" ? (done ? "Done" : "To do") : a ? (a.passed ? `Passed · ${a.score_pct}%` : `${a.score_pct}% · not yet passed`) : "To do";
+            const label = it.type === "lesson" ? (done ? "Done" : "To do") : a ? (it.practice ? `Submitted · ${a.score_pct}%` : a.passed ? `Passed · ${a.score_pct}%` : `${a.score_pct}% · not yet passed`) : "To do";
             return (
-              <Link key={it.id} className="mod" href={`/${it.type}/${it.id}`}>
+              <Fragment key={it.id}>
+              {it.day && it.day !== m.items[i - 1]?.day && <h2 className="dayhead">Day {it.day}: {s?.days[it.day - 1]?.title}</h2>}
+              <Link className="mod" href={`/${it.type}/${it.id}`}>
                 <span className="n">{i + 1}</span>
                 <span><strong>{it.title}</strong></span>
                 <span className={`tag${done ? " pass" : a ? " fail" : ""}`}>{label}</span>
               </Link>
+              </Fragment>
             );
           })}
         </div>

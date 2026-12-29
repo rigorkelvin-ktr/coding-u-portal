@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { DEFAULT_PROGRAM, findItem, getProgram, passMark } from "@/lib/content";
-import { gradeCase, gradeCheck, type CaseLine } from "@/lib/grading";
+import { gradeCase, gradeCheck, gradeSet, type CaseLine, type SetEntry } from "@/lib/grading";
 import { loadProgress, moduleStates, triesLeft } from "@/lib/progress";
 import { requireUser } from "@/lib/session";
 import { supabaseAdmin, supabaseServer } from "@/lib/supabase-server";
@@ -33,6 +33,18 @@ export async function saveDraft(itemId: string, data: unknown) {
   const me = await requireUser();
   const db = await supabaseServer();
   await db.from("drafts").upsert({ user_id: me.id, program_id: P, item_id: itemId, data, updated_at: new Date().toISOString() });
+}
+
+/** Saves the learner's own work on a lesson's output, which opens the model answer. */
+export async function submitWork(lessonId: string, text: string) {
+  const me = await requireUser();
+  await guard(me.id, lessonId, false);
+  const clean = String(text).trim().slice(0, 20000);
+  if (clean.length < 20) throw new Error("Write your own answers first.");
+  const db = await supabaseServer();
+  const { error } = await db.from("drafts").upsert({ user_id: me.id, program_id: P, item_id: `work:${lessonId}`, data: { text: clean, submitted: true }, updated_at: new Date().toISOString() });
+  if (error) throw new Error("Work not saved");
+  revalidatePath("/", "layout");
 }
 
 /** Private notes on a course page. Kept in the drafts table, which only its owner can read. */
@@ -70,6 +82,21 @@ export async function submitCheck(itemId: string, answers: number[]) {
   await supabaseAdmin().from("attempts").insert({
     user_id: me.id, program_id: P, item_id: itemId, score_pct: result.pct, passed, answers: { answers }, result,
   });
+  revalidatePath("/", "layout");
+  return { ...result, passed };
+}
+
+export async function submitSet(itemId: string, entries: SetEntry[]) {
+  const me = await requireUser();
+  const found = await guard(me.id, itemId, true);
+  const item = getProgram(P).sets.find((s) => s.id === itemId);
+  if (!item) throw new Error("Unknown assessment");
+  const result = gradeSet(item, entries.slice(0, item.cases.length));
+  const passed = result.pct >= passMark(found);
+  const { error } = await supabaseAdmin().from("attempts").insert({
+    user_id: me.id, program_id: P, item_id: itemId, score_pct: result.pct, passed, answers: { entries }, result,
+  });
+  if (error) throw new Error("Your answers were not saved. Try again.");
   revalidatePath("/", "layout");
   return { ...result, passed };
 }

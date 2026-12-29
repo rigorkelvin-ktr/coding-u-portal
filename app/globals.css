@@ -128,3 +128,17 @@ main:has(.player){max-width:none;padding:0}body:has(.player) .foot{display:none}
 @media(max-width:1180px){.player .split{grid-template-columns:minmax(0,1fr)}.player .record{position:static;max-height:none}}
 @media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.menu-btn{display:inline-flex}.side{display:none;position:fixed;inset:0 auto 0 0;width:min(320px,88vw);z-index:15}.side.open{display:flex}.video.empty{aspect-ratio:auto;min-height:200px}.player .coderow{grid-template-columns:minmax(0,1fr)}.player .coderow button{grid-column:1}}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
+
+/* Week content: days in the list, own work and model answers, case sets */
+.side .day{display:block;padding:12px 18px 4px;font-size:13px;font-weight:700;color:#fff;opacity:.85}
+.dayhead{font-size:17px;margin:22px 0 4px}
+.work{border:1px solid var(--blue);border-radius:10px;padding:16px 18px;margin:32px 0}.work h2{margin-top:0}.work textarea{width:100%;min-height:220px}
+.model{border-top:3px solid var(--blue);margin-top:28px}
+.keynotes{margin-top:24px}.keynotes summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.record h4{margin:1.3em 0 .3em;font-size:15px}.record .item{padding-left:14px;border-left:2px solid var(--line)}
+.codecell{display:grid;gap:8px}.player .codecell{grid-row:span 2}.keycol{min-width:240px}
+@media(max-width:900px){.player .codecell{grid-row:auto}.crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}}
+.q legend{font-weight:600;padding:0 6px}.record-text{-webkit-user-select:text;user-select:text}
+.setrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.setrow label{display:grid;gap:4px;font-weight:600;font-size:14px}.q .setrow input{width:100%;height:auto}.setrow .wide{grid-column:1/-1}
+.setkey ul{list-style:none;padding:0;margin:14px 0 0}
+@media(max-width:600px){.setrow{grid-template-columns:minmax(0,1fr)}.setrow .wide{grid-column:auto}}
