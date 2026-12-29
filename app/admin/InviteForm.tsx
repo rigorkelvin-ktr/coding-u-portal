@@ -25,8 +25,8 @@ export default function InviteForm({ cohorts }: { cohorts: { id: string; name: s
       {state.ok && <p className="ok">{state.ok}</p>}
       {state.link && (
         <div>
-          <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} aria-label="One-time sign-in link" />
-          <button type="button" className="ghost" onClick={() => navigator.clipboard.writeText(state.link!)}>Copy link</button>
+          <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} aria-label="One-time code" />
+          <button type="button" className="ghost" onClick={() => navigator.clipboard.writeText(state.link!)}>Copy code</button>
         </div>
       )}
       {state.error && <p className="no">{state.error}</p>}
